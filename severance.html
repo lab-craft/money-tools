@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>퇴직금 모의 계산기 | 3개월 평균임금·재직일수 기준 | 머니툴즈</title>
+  <meta name="description" content="입사일·퇴직일과 최근 3개월 급여를 넣으면 세전 퇴직금을 바로 계산해요. 3개월 평균임금과 재직일수(1년 이상) 기준이며, 통상임금이 더 높으면 자동으로 반영합니다.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lab-craft.github.io/money-tools/severance.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="머니툴즈">
+  <meta property="og:title" content="퇴직금 모의 계산기 | 머니툴즈">
+  <meta property="og:description" content="최근 3개월 평균임금과 재직일수로 세전 퇴직금을 계산해 보세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/money-tools/severance.html">
+  <meta property="og:image" content="https://lab-craft.github.io/money-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "퇴직금 모의 계산기",
+    "url": "https://lab-craft.github.io/money-tools/severance.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "3개월 평균임금과 재직일수로 세전 퇴직금을 계산하는 무료 모의 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "퇴직금은 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "퇴직금 = 1일 평균임금 × 30일 × (총 재직일수 ÷ 365)예요. 1일 평균임금은 퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 금액입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "퇴직금을 받으려면 얼마나 일해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "계속근로기간이 1년 이상이고 주 15시간 이상 근무했다면 퇴직금을 받을 수 있어요. 1년 미만 근무는 퇴직금 지급 대상이 아닙니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "평균임금과 통상임금 중 뭘로 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "원칙적으로 평균임금으로 계산하지만, 평균임금이 통상임금보다 적으면 통상임금으로 계산해요. 이 계산기는 통상임금(월액)을 입력하면 더 높은 쪽을 자동으로 적용합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "퇴직금에 세금은 얼마나 떼나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "퇴직소득세는 근무연수와 퇴직금 규모에 따라 달라져요. 이 계산기는 세전 금액만 계산하며, 세금을 뺀 실수령 퇴직금은 국세청 모의계산이나 회사 정산 내역으로 확인해 주세요." }
+      },
+      {
+        "@type": "Question",
+        "name": "3개월 임금총액에는 무엇이 포함되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "기본급, 직책수당, 연장·야간·휴일수당, 상여금, 연차수당 등 사용자가 지급한 임금 전액이 포함돼요. 다만 출장비·복리후생비처럼 실비 성격의 금품은 제외됩니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="머니툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-name">머니툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>퇴직금 모의 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">3개월 평균임금 기준</p>
+      <h1>퇴직금 모의 계산기</h1>
+      <p class="lead">입사일·퇴직일과 최근 3개월 급여를 넣으면 세전 퇴직금을 바로 계산해요. 통상임금이 더 높으면 자동으로 반영합니다.</p>
+      <p class="updated-note">2026년 12월 기준 · 근로자퇴직급여 보장법 기준</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="startDate">입사일</label>
+          <div class="input-wrap">
+            <input type="date" id="startDate" value="2020-01-01">
+          </div>
+        </div>
+        <div class="field">
+          <label for="endDate">퇴직일</label>
+          <div class="input-wrap">
+            <input type="date" id="endDate" value="2026-12-20">
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="last3MonthsGross">최근 3개월 임금총액 (세전)</label>
+        <div class="input-wrap">
+          <input type="text" id="last3MonthsGross" value="12,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-hint">퇴직 전 3개월 동안 받은 기본급·수당·상여·연차수당을 모두 더한 금액이에요. 예: 월 400만 원이면 12,000,000원.</p>
+      </div>
+
+      <details class="advanced">
+        <summary>고급 옵션 — 3개월 일수·통상임금 직접 입력</summary>
+        <div class="advanced-body">
+          <div class="field">
+            <label for="periodDays">퇴직 전 3개월 총일수 (비우면 자동 계산)</label>
+            <div class="input-wrap">
+              <input type="text" id="periodDays" value="" inputmode="numeric" placeholder="자동" autocomplete="off">
+              <span class="unit">일</span>
+            </div>
+            <p class="field-hint">퇴직일 기준 직전 3개월 일수를 자동으로 계산해요. 보통 89~92일이에요.</p>
+          </div>
+          <div class="field">
+            <label for="ordinaryMonthly">월 통상임금 (선택)</label>
+            <div class="input-wrap">
+              <input type="text" id="ordinaryMonthly" value="" inputmode="numeric" data-comma="true" placeholder="미입력" autocomplete="off">
+              <span class="unit">원</span>
+            </div>
+            <p class="field-hint">입력하면 통상임금 환산일급(월액 ÷ 209시간 × 8시간)과 비교해 더 높은 쪽으로 계산해요.</p>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">예상 퇴직금 (세전)</p>
+      <p class="result-value"><span id="out-severance">0</span><span class="unit-text">원</span></p>
+      <p class="result-sub">재직기간 <strong id="out-tenure-years">0년</strong> (<span id="out-tenure-days">0일</span>) · 1일 기준임금 <strong id="out-base-daily">0원</strong></p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-base-badge">평균임금 기준</span>
+        <span class="badge">3개월 일수 <span id="out-period-days">-</span></span>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="breakdown-title">
+      <h2 class="section-title mt-0" id="breakdown-title">계산 과정</h2>
+      <ul class="breakdown">
+        <li><span class="bd-label"><span class="dot"></span>재직일수</span><span class="bd-value" id="out-tenure-days-2">0일</span></li>
+        <li><span class="bd-label"><span class="dot" style="background:#00b386"></span>1일 평균임금 (3개월 임금총액 ÷ 3개월 일수)</span><span class="bd-value" id="out-daily-avg">0원</span></li>
+        <li class="total"><span class="bd-label">1일 기준임금</span><span class="bd-value" id="out-base-daily-2">0원</span></li>
+      </ul>
+      <div class="summary-box">
+        <h3>계산식</h3>
+        <p id="out-formula">-</p>
+      </div>
+      <div id="severance-note"></div>
+    </section>
+
+    <div data-cpa-slot="severance">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">퇴직금 계산 기준</h2>
+      <div class="summary-box">
+        <h3>이렇게 계산해요</h3>
+        <ul>
+          <li><strong>1일 평균임금</strong> = 퇴직 전 3개월 임금총액 ÷ 그 3개월의 총일수</li>
+          <li><strong>퇴직금</strong> = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</li>
+          <li><strong>통상임금 우선</strong> = 평균임금이 통상임금보다 적으면 통상임금으로 계산</li>
+          <li><strong>지급 대상</strong> = 계속근로기간 1년 이상 · 주 15시간 이상 근무</li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data data--plain data--wrap">
+          <caption>예시로 보는 계산</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">값</th><th scope="col">설명</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>최근 3개월 임금총액</td><td class="num">12,000,000원</td><td>월 400만 원 × 3개월</td></tr>
+            <tr><td>3개월 총일수</td><td class="num">91일</td><td>2026.9.20 ~ 12.20</td></tr>
+            <tr><td>1일 평균임금</td><td class="num">131,868원</td><td>12,000,000 ÷ 91</td></tr>
+            <tr class="is-highlight"><td>퇴직금 (6년 11개월 재직)</td><td class="num">약 27,595,000원</td><td>131,868 × 30 × (2,546 ÷ 365)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon">!</span>
+        <span><strong>세전 금액이에요.</strong> 실제 수령액은 퇴직소득세·지방소득세를 뺀 금액이고, 회사가 운용하는 퇴직연금(DC·IRP)이면 운용 수익에 따라 달라질 수 있어요.</span>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>퇴직금은 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>퇴직금 = 1일 평균임금 × 30일 × (총 재직일수 ÷ 365)예요. 1일 평균임금은 퇴직 전 3개월 임금총액을 그 기간의 총일수로 나눈 금액입니다.</p></div>
+      </details>
+      <details>
+        <summary>퇴직금을 받으려면 얼마나 일해야 하나요?</summary>
+        <div class="faq-a"><p>계속근로기간이 1년 이상이고 주 15시간 이상 근무했다면 퇴직금을 받을 수 있어요. 1년 미만 근무는 퇴직금 지급 대상이 아닙니다.</p></div>
+      </details>
+      <details>
+        <summary>평균임금과 통상임금 중 뭘로 계산하나요?</summary>
+        <div class="faq-a"><p>원칙적으로 평균임금으로 계산하지만, 평균임금이 통상임금보다 적으면 통상임금으로 계산해요. 이 계산기는 통상임금(월액)을 입력하면 더 높은 쪽을 자동으로 적용합니다.</p></div>
+      </details>
+      <details>
+        <summary>퇴직금에 세금은 얼마나 떼나요?</summary>
+        <div class="faq-a"><p>퇴직소득세는 근무연수와 퇴직금 규모에 따라 달라져요. 이 계산기는 세전 금액만 계산하며, 세금을 뺀 실수령 퇴직금은 국세청 모의계산이나 회사 정산 내역으로 확인해 주세요.</p></div>
+      </details>
+      <details>
+        <summary>3개월 임금총액에는 무엇이 포함되나요?</summary>
+        <div class="faq-a"><p>기본급, 직책수당, 연장·야간·휴일수당, 상여금, 연차수당 등 사용자가 지급한 임금 전액이 포함돼요. 다만 출장비·복리후생비처럼 실비 성격의 금품은 제외됩니다.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="salary.html">연봉 실수령액 <span class="r-arrow">→</span></a>
+        <a href="unemployment.html">실업급여 계산기 <span class="r-arrow">→</span></a>
+        <a href="loan.html">대출 이자 계산기 <span class="r-arrow">→</span></a>
+        <a href="tax-card.html">카드 소득공제 <span class="r-arrow">→</span></a>
+        <a href="housing-score.html">청약 가점 계산기 <span class="r-arrow">→</span></a>
+        <a href="index.html">전체 계산기 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">머니툴즈 · 생활·금융 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·점수는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="unemployment.html">실업급여</a>
+        <a href="tax-card.html">카드 소득공제</a>
+        <a href="loan.html">대출 이자</a>
+        <a href="housing-score.html">청약 가점</a>
+        <a href="severance.html">퇴직금</a>
+      </nav>
+      <p class="footer-copy">© 2026 머니툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/severance.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>연말정산 신용·체크카드 소득공제 시뮬레이터 (2025·2026 사용분) | 머니툴즈</title>
+  <meta name="description" content="총급여 25% 초과분 기준으로 신용카드 15%, 체크카드·현금영수증 30%, 전통시장·대중교통 40% 소득공제를 계산해요. 기본한도와 추가공제 한도, 자녀 가산까지 반영한 무료 시뮬레이터.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lab-craft.github.io/money-tools/tax-card.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="머니툴즈">
+  <meta property="og:title" content="연말정산 카드 소득공제 시뮬레이터 | 머니툴즈">
+  <meta property="og:description" content="신용 15%·체크 30%·전통시장·대중교통 40%. 한도까지 반영한 카드 소득공제를 계산해 보세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/money-tools/tax-card.html">
+  <meta property="og:image" content="https://lab-craft.github.io/money-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "연말정산 신용·체크카드 소득공제 시뮬레이터",
+    "url": "https://lab-craft.github.io/money-tools/tax-card.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "총급여 25% 초과 사용액 기준으로 신용카드·체크카드·전통시장·대중교통 소득공제와 한도를 계산하는 무료 시뮬레이터.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "카드 소득공제는 얼마부터 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "총급여의 25%를 넘게 쓴 금액부터 공제가 시작돼요. 예를 들어 총급여가 5,000만 원이면 1,250만 원을 초과한 사용분에만 공제율이 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "신용카드와 체크카드 공제율은 각각 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "신용카드는 15%, 체크카드·현금영수증·선불카드는 30%, 전통시장과 대중교통은 40%, 도서·공연·영화·수영장 같은 문화체육 사용분은 30%예요. 단, 문화체육 사용분은 총급여 7,000만 원 이하만 해당됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "카드 소득공제 한도는 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "총급여 7,000만 원 이하면 기본 300만 원, 7,000만 원 초과면 250만 원이에요. 2026년 사용분부터 자녀가 있으면 1명당 50만 원(7천 초과자는 25만 원), 최대 100만 원까지 기본한도가 늘어요. 여기에 전통시장·대중교통 등 추가공제가 최대 200~300만 원 더해집니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2025년 사용분과 2026년 사용분은 뭐가 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2026년 사용분(2027년 초 연말정산)부터 자녀 1명당 기본한도가 50만 원(7천 초과자는 25만 원) 늘고, 추가공제 한도가 전통시장·대중교통 합계 200만 원(총급여 7천 이하자는 문화체육 포함 300만 원)으로 바뀌었어요. 계산기 위쪽에서 연도를 선택할 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "소득공제를 받으면 세금을 얼마나 아낄 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "소득공제는 과세표준을 줄여 주기 때문에, 내 한계세율(6~45%)과 지방소득세 10%를 합친 만큼 세금이 줄어요. 예를 들어 과세표준 구간이 15%면 공제 100만 원당 약 16만 5천 원을 아낄 수 있습니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="머니툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-name">머니툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>카드 소득공제 시뮬레이터</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">2025·2026년 사용분 기준</p>
+      <h1>연말정산 카드 소득공제 시뮬레이터</h1>
+      <p class="lead">1년 동안 쓴 카드 금액을 넣으면 총급여 25% 초과분에 대한 소득공제액과 예상 절감 세액을 계산해요.</p>
+      <p class="updated-note">2026년 12월 기준 · 2026년 사용분은 2027년 초 연말정산에 적용되는 개정 한도 반영</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field">
+        <label for="gross">총급여 (비과세 제외)</label>
+        <div class="input-wrap">
+          <input type="text" id="gross" value="5000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint">연봉이 아니라 비과세(식대 등)를 뺀 <strong>총급여</strong> 기준이에요. 모르면 연봉으로 넣어도 큰 차이는 없어요.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="rule-label">어느 해에 쓴 금액인가요?</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="rule-label">
+          <label><input type="radio" name="ruleYear" value="2026" checked><span>2026년 사용분</span></label>
+          <label><input type="radio" name="ruleYear" value="2025"><span>2025년 사용분</span></label>
+        </div>
+        <p class="field-hint">2026년 사용분(2027년 초 정산)에는 자녀 수에 따른 기본한도 가산이 들어가요.</p>
+      </div>
+
+      <div class="field">
+        <label for="credit">신용카드 사용액 (연간)</label>
+        <div class="input-wrap">
+          <input type="text" id="credit" value="12,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="debit">체크카드·현금영수증·선불카드 사용액 (연간)</label>
+        <div class="input-wrap">
+          <input type="text" id="debit" value="6,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="traditional">전통시장 사용액 (연간)</label>
+        <div class="input-wrap">
+          <input type="text" id="traditional" value="1,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-hint">전통시장에서 신용카드·체크카드·현금영수증으로 쓴 금액</p>
+      </div>
+
+      <div class="field">
+        <label for="transit">대중교통 사용액 (연간)</label>
+        <div class="input-wrap">
+          <input type="text" id="transit" value="1,200,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-hint">버스·지하철·택시 등 대중교통 결제액</p>
+      </div>
+
+      <div class="field">
+        <label for="culture">도서·공연·영화·수영장 사용액 (연간, 선택)</label>
+        <div class="input-wrap">
+          <input type="text" id="culture" value="300,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-hint">총급여 7,000만 원 이하만 해당돼요. 넘으면 자동으로 제외돼요.</p>
+      </div>
+
+      <div class="field">
+        <label for="children">8세 이상 20세 이하 자녀 수</label>
+        <div class="input-wrap">
+          <select id="children">
+            <option value="0" selected>0명</option>
+            <option value="1">1명</option>
+            <option value="2">2명 이상</option>
+          </select>
+        </div>
+        <p class="field-hint">2026년 사용분부터 기본한도가 1명당 50만 원(총급여 7천 초과는 25만 원) 늘어나요.</p>
+      </div>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">예상 카드 소득공제</p>
+      <p class="result-value"><span id="out-total">0</span><span class="unit-text">원</span></p>
+      <p class="result-sub">예상 절감 세액 <strong id="out-saving">0원</strong> · 추정 한계세율 <strong id="out-rate">0%</strong> (지방소득세 포함)</p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-rule-badge">2026년 사용분(2027년 초 정산)</span>
+        <span class="badge">최저사용금액 <span id="out-threshold">0원</span></span>
+        <span class="badge">사용액 합계 <span id="out-eligible">0원</span></span>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="breakdown-title">
+      <h2 class="section-title mt-0" id="breakdown-title">공제 계산 내역</h2>
+      <ul class="breakdown" id="card-breakdown"></ul>
+      <div id="tax-note"></div>
+    </section>
+
+    <div data-cpa-slot="tax-card">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">공제율·한도 한눈에 보기</h2>
+
+      <div class="table-wrap">
+        <table class="data data--plain data--wrap">
+          <caption>결제 수단·사용처별 공제율</caption>
+          <thead>
+            <tr><th scope="col">사용처</th><th scope="col" class="num">공제율</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>신용카드</td><td class="num">15%</td></tr>
+            <tr><td>체크카드·현금영수증·선불카드</td><td class="num">30%</td></tr>
+            <tr><td>전통시장</td><td class="num">40%</td></tr>
+            <tr><td>대중교통</td><td class="num">40%</td></tr>
+            <tr><td>도서·공연·영화·수영장 등 (총급여 7천 이하)</td><td class="num">30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 최저사용금액(총급여 25%)은 공제율이 낮은 신용카드 → 체크·현금·문화체육 → 전통시장 → 대중교통 순으로 차감돼요.</p>
+
+      <div class="table-wrap">
+        <table class="data data--plain data--wrap">
+          <caption>2026년 사용분 공제 한도</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col" class="num">총급여 7천 이하</th><th scope="col" class="num">총급여 7천 초과</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>기본한도 (자녀 0명)</td><td class="num">300만 원</td><td class="num">250만 원</td></tr>
+            <tr><td>기본한도 (자녀 1명)</td><td class="num">350만 원</td><td class="num">275만 원</td></tr>
+            <tr><td>기본한도 (자녀 2명+)</td><td class="num">400만 원</td><td class="num">300만 원</td></tr>
+            <tr><td>추가한도 (전통시장·대중교통 등)</td><td class="num">300만 원</td><td class="num">200만 원</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="summary-box">
+        <h3>계산 순서</h3>
+        <ul>
+          <li><strong>① 최저사용금액</strong> = 총급여 × 25%</li>
+          <li><strong>② 차감 순서</strong> = 신용카드 → 체크·현금·문화체육 → 전통시장 → 대중교통 (공제율이 낮은 것부터)</li>
+          <li><strong>③ 산출 공제액</strong> = 남은 초과분 × 각 공제율</li>
+          <li><strong>④ 총 소득공제</strong> = min(③, 기본한도) + 추가공제(한도 초과분 중 전통시장·대중교통 등)</li>
+        </ul>
+      </div>
+
+      <div class="notice notice--grey">
+        <span class="notice-icon">i</span>
+        <span>2025년 사용분(2026년 초 정산)에는 자녀 수에 따른 기본한도 가산이 없었어요. 그 밖의 공제율·한도 구조는 같습니다.</span>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>카드 소득공제는 얼마부터 받을 수 있나요?</summary>
+        <div class="faq-a"><p>총급여의 25%를 넘게 쓴 금액부터 공제가 시작돼요. 예를 들어 총급여가 5,000만 원이면 1,250만 원을 초과한 사용분에만 공제율이 적용됩니다.</p></div>
+      </details>
+      <details>
+        <summary>신용카드와 체크카드 공제율은 각각 얼마인가요?</summary>
+        <div class="faq-a"><p>신용카드는 15%, 체크카드·현금영수증·선불카드는 30%, 전통시장과 대중교통은 40%, 도서·공연·영화·수영장 같은 문화체육 사용분은 30%예요. 단, 문화체육 사용분은 총급여 7,000만 원 이하만 해당됩니다.</p></div>
+      </details>
+      <details>
+        <summary>카드 소득공제 한도는 얼마인가요?</summary>
+        <div class="faq-a"><p>총급여 7,000만 원 이하면 기본 300만 원, 7,000만 원 초과면 250만 원이에요. 2026년 사용분부터 자녀가 있으면 1명당 50만 원(7천 초과자는 25만 원), 최대 100만 원까지 기본한도가 늘어요. 여기에 전통시장·대중교통 등 추가공제가 최대 200~300만 원 더해집니다.</p></div>
+      </details>
+      <details>
+        <summary>2025년 사용분과 2026년 사용분은 뭐가 다른가요?</summary>
+        <div class="faq-a"><p>2026년 사용분(2027년 초 연말정산)부터 자녀 1명당 기본한도가 50만 원(7천 초과자는 25만 원) 늘고, 추가공제 한도가 전통시장·대중교통 합계 200만 원(총급여 7천 이하자는 문화체육 포함 300만 원)으로 바뀌었어요. 계산기 위쪽에서 연도를 선택할 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>소득공제를 받으면 세금을 얼마나 아낄 수 있나요?</summary>
+        <div class="faq-a"><p>소득공제는 과세표준을 줄여 주기 때문에, 내 한계세율(6~45%)과 지방소득세 10%를 합친 만큼 세금이 줄어요. 예를 들어 과세표준 구간이 15%면 공제 100만 원당 약 16만 5천 원을 아낄 수 있습니다.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="salary.html">연봉 실수령액 <span class="r-arrow">→</span></a>
+        <a href="loan.html">대출 이자 계산기 <span class="r-arrow">→</span></a>
+        <a href="severance.html">퇴직금 계산기 <span class="r-arrow">→</span></a>
+        <a href="unemployment.html">실업급여 계산기 <span class="r-arrow">→</span></a>
+        <a href="housing-score.html">청약 가점 계산기 <span class="r-arrow">→</span></a>
+        <a href="index.html">전체 계산기 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">머니툴즈 · 생활·금융 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·점수는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="unemployment.html">실업급여</a>
+        <a href="tax-card.html">카드 소득공제</a>
+        <a href="loan.html">대출 이자</a>
+        <a href="housing-score.html">청약 가점</a>
+        <a href="severance.html">퇴직금</a>
+      </nav>
+      <p class="footer-copy">© 2026 머니툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/tax-card.js"></script>
+</body>
+</html>

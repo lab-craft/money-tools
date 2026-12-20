@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2026·2027 연봉 실수령액 계산기 | 4대보험 9.72%·소득세 반영 | 머니툴즈</title>
+  <meta name="description" content="2026년 4대보험 요율(9.72%)과 소득세를 반영한 연봉 실수령액 계산기. 비과세 식대 월 20만 원, 부양가족 수, 2027년 예상 요율까지 선택해서 월·연 실수령액을 바로 확인하세요.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lab-craft.github.io/money-tools/salary.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="머니툴즈">
+  <meta property="og:title" content="2026·2027 연봉 실수령액 계산기 | 머니툴즈">
+  <meta property="og:description" content="4대보험 9.72%·소득세 반영. 비과세 식대와 부양가족 수까지 넣고 월 실수령액을 바로 계산하세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/money-tools/salary.html">
+  <meta property="og:image" content="https://lab-craft.github.io/money-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "연봉 실수령액 계산기",
+    "url": "https://lab-craft.github.io/money-tools/salary.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "2026년 4대보험 요율과 소득세를 반영해 연봉 실수령액을 계산하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2026년 4대보험 근로자 부담률은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2026년 직장가입자 본인 부담분은 국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%) 약 0.47%, 고용보험 0.9%를 합쳐 약 9.72%예요. 산재보험은 회사가 전액 부담합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "비과세 식대 20만 원을 넣으면 실수령액이 얼마나 늘어나나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "식대 월 20만 원은 소득세와 4대보험료 계산 기준에서 빠지기 때문에, 같은 연봉이라도 과세 급여가 줄어 4대보험료와 소득세가 함께 줄어요. 연봉 3,600만 원 기준이면 연 50만 원 안팎 실수령액이 늘어납니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "부양가족 수는 어떻게 입력하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "본인을 포함한 공제대상 가족 수를 입력하세요. 본인만 있으면 1명, 배우자가 있으면 2명, 자녀·부양가족이 있으면 1명당 150만 원씩 기본공제가 늘어납니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "계산한 실수령액과 실제 월급명세서가 다른 이유는 뭐예요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 연말정산 기준으로 1년치 세금을 추정해 12로 나눈 값이에요. 실제 회사는 국세청 간이세액표로 매달 원천징수하고, 상여·수당·연금보험료 상한·원천징수 비율(80~120%)에 따라 월별 금액이 조금씩 달라질 수 있습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년에는 4대보험이 얼마나 오르나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "국민연금 보험료율이 9.5%에서 10.0%로(근로자 4.75%→5.0%), 장기요양보험료율이 건강보험료의 13.14%에서 13.90%로 오릅니다. 건강보험료율은 7.19%로 동결될 예정이고, 고용보험 인상안은 아직 확정되지 않았습니다." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="머니툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-name">머니툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>연봉 실수령액 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">2026년 기준 · 2027년 예상치 선택 가능</p>
+      <h1>2026·2027 연봉 실수령액 계산기</h1>
+      <p class="lead">연봉을 넣으면 4대보험(9.72%)과 소득세를 떼고 매달 실제로 받는 돈을 계산해요. 비과세 식대와 부양가족 수까지 반영합니다.</p>
+      <p class="updated-note">2026년 12월 기준 · 2026년 요율: 국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14% · 고용보험 0.9%</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field">
+        <label for="annualGross">세전 연봉</label>
+        <div class="input-wrap">
+          <input type="text" id="annualGross" value="5000" inputmode="numeric" data-comma="true" autocomplete="off" aria-describedby="annualGross-hint">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint" id="annualGross-hint">예: 5,000만 원이면 <strong>5000</strong>을 입력하세요. 상여·수당을 포함한 세전 총액 기준이에요.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="year-label">적용 연도</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="year-label">
+          <label><input type="radio" name="salaryYear" value="2026" checked><span>2026년</span></label>
+          <label><input type="radio" name="salaryYear" value="2027"><span>2027년 예상</span></label>
+        </div>
+        <p class="field-hint">2027년 예상은 국민연금 10%·장기요양 13.9% 인상을 반영했고, 고용보험 인상안은 제외했어요.</p>
+      </div>
+
+      <div class="field">
+        <label for="family">공제대상 가족 수 (본인 포함)</label>
+        <div class="input-wrap">
+          <select id="family">
+            <option value="1" selected>1명 (본인만)</option>
+            <option value="2">2명</option>
+            <option value="3">3명</option>
+            <option value="4">4명</option>
+            <option value="5">5명</option>
+            <option value="6">6명</option>
+            <option value="7">7명</option>
+            <option value="8">8명</option>
+            <option value="9">9명</option>
+            <option value="10">10명</option>
+          </select>
+        </div>
+        <p class="field-hint">본인·배우자·부양가족을 합친 수예요. 1명당 기본공제 150만 원이 적용돼요.</p>
+      </div>
+
+      <div class="field">
+        <label class="toggle" for="meal">
+          <span class="toggle-text">
+            <strong>비과세 식대 월 20만 원 포함</strong>
+            <small>연 240만 원을 과세 소득에서 빼고 4대보험·세금을 계산해요</small>
+          </span>
+          <input type="checkbox" id="meal" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">월 실수령액</p>
+      <p class="result-value"><span id="out-net-monthly">0</span><span class="unit-text">원</span></p>
+      <p class="result-sub">연 실수령액 <strong id="out-net-annual">0원</strong> · 월급여(세전) <span id="out-gross-monthly">0원</span></p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-year-badge">2026년</span>
+        <span class="badge">공제율 <span id="out-deduction-rate">0%</span></span>
+        <span class="badge">연 공제 합계 <span id="out-deduction-total">0원</span></span>
+        <span class="badge">과세 연봉 <span id="out-taxable-annual">0원</span></span>
+      </div>
+      <p class="result-sub" id="out-meal-note" style="margin-top:14px;font-size:0.82rem;color:#8b95a1"></p>
+    </section>
+
+    <section class="card section" aria-labelledby="breakdown-title">
+      <h2 class="section-title mt-0" id="breakdown-title">공제 내역</h2>
+      <div class="bar-stack" id="bar-stack" aria-hidden="true"></div>
+      <p class="field-hint" id="bar-legend" style="margin-top:8px"></p>
+      <div class="table-wrap">
+        <table class="data data--plain data--wrap">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">월 평균 (원)</th><th scope="col" class="num">연간 (원)</th></tr>
+          </thead>
+          <tbody id="salary-breakdown"></tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 4대보험은 비과세 식대를 뺀 과세 월급에 요율을 곱하고 10원 미만을 버렸어요. 국민연금 4.75% · 건강보험 3.595% · 장기요양(건강보험료×13.14%) · 고용보험 0.9% (2026년 기준). 소득세는 연말정산 기준 간이 추정치, 지방소득세는 소득세의 10%예요.</p>
+    </section>
+
+    <section class="card section" aria-labelledby="table-title">
+      <h2 class="section-title mt-0" id="table-title">연봉별 월 실수령액 한눈에 보기</h2>
+      <p class="section-desc">위에서 고른 조건(연도·가족 수·식대)이 그대로 적용된 표예요.</p>
+      <div class="table-wrap">
+        <table class="data data--plain">
+          <thead>
+            <tr><th scope="col">세전 연봉</th><th scope="col" class="num">월 실수령액</th><th scope="col" class="num">연 실수령액</th></tr>
+          </thead>
+          <tbody id="salary-table-body"></tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 부양가족 1명(본인)·비과세 식대 20만 원 기준에서 조건을 바꾸면 표도 함께 바뀝니다.</p>
+    </section>
+
+    <div data-cpa-slot="salary">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">계산 기준과 참고사항</h2>
+      <div class="table-wrap">
+        <table class="data data--plain data--wrap">
+          <caption>2026년 4대보험 근로자 부담률 (2027년 예상)</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col" class="num">2026년</th><th scope="col" class="num">2027년 예상</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>국민연금</td><td class="num">4.75%</td><td class="num">5.00%</td></tr>
+            <tr><td>건강보험</td><td class="num">3.595%</td><td class="num">3.595%</td></tr>
+            <tr><td>장기요양보험</td><td class="num">건강보험료×13.14%</td><td class="num">건강보험료×13.90%</td></tr>
+            <tr><td>고용보험</td><td class="num">0.90%</td><td class="num">0.90%</td></tr>
+            <tr class="is-highlight"><td>합계 (근로자)</td><td class="num">약 9.72%</td><td class="num">약 9.99%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 국민연금은 총 9.5% → 10.0%로 매년 0.5%p 인상돼요. 건강보험은 2027년 7.19%로 동결 예정이고, 고용보험 인상안은 아직 확정되지 않아 반영하지 않았어요. 산재보험은 회사가 전액 부담합니다.</p>
+
+      <div class="summary-box">
+        <h3>소득세는 이렇게 계산했어요</h3>
+        <ul>
+          <li><strong>과세표준</strong> = 과세 연봉 − 근로소득공제 − 인적공제(1명당 150만 원) − 4대보험료 공제</li>
+          <li><strong>산출세액</strong> = 과세표준 × 기본세율(6~45%) − 누진공제</li>
+          <li><strong>결정세액</strong> = 산출세액 − 근로소득세액공제 − 표준세액공제(13만 원)</li>
+          <li><strong>지방소득세</strong> = 결정세액 × 10%</li>
+        </ul>
+        <p>근로소득공제: 500만 원 이하 70% · 1,500만 원 이하 40% · 4,500만 원 이하 15% · 1억 원 이하 5% · 1억 원 초과 2% (최대 2,000만 원)</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon">!</span>
+        <span><strong>실제 월급명세서와는 1~3만 원 정도 차이가 날 수 있어요.</strong> 회사는 국세청 간이세액표로 매달 세금을 떼고 연말정산으로 정산해요. 자녀·의료비·연금저축 같은 공제 항목이 있으면 실제 환급액은 더 달라집니다.</span>
+      </div>
+
+      <div class="notice notice--grey">
+        <span class="notice-icon">i</span>
+        <span>국민연금은 기준소득월액 상한(2026년 7월~2027년 6월 월 659만 원)까지만 보험료가 붙어요. 연봉이 7,908만 원(비과세 식대 포함 시 약 8,148만 원)을 넘으면 월 실수령액 증가폭이 조금 줄어듭니다.</span>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>2026년 4대보험 근로자 부담률은 얼마인가요?</summary>
+        <div class="faq-a"><p>2026년 직장가입자 본인 부담분은 국민연금 4.75%, 건강보험 3.595%, 장기요양보험(건강보험료의 13.14%) 약 0.47%, 고용보험 0.9%를 합쳐 약 9.72%예요. 산재보험은 회사가 전액 부담합니다.</p></div>
+      </details>
+      <details>
+        <summary>비과세 식대 20만 원을 넣으면 실수령액이 얼마나 늘어나요?</summary>
+        <div class="faq-a"><p>식대 월 20만 원은 소득세와 4대보험료 계산 기준에서 빠지기 때문에, 같은 연봉이라도 과세 급여가 줄어 4대보험료와 소득세가 함께 줄어요. 연봉 3,600만 원 기준이면 연 50만 원 안팎 실수령액이 늘어납니다.</p></div>
+      </details>
+      <details>
+        <summary>부양가족 수는 어떻게 입력하나요?</summary>
+        <div class="faq-a"><p>본인을 포함한 공제대상 가족 수를 입력하세요. 본인만 있으면 1명, 배우자가 있으면 2명, 자녀·부양가족이 있으면 1명당 150만 원씩 기본공제가 늘어납니다.</p></div>
+      </details>
+      <details>
+        <summary>계산한 실수령액과 실제 월급명세서가 다른 이유는 뭐예요?</summary>
+        <div class="faq-a"><p>이 계산기는 연말정산 기준으로 1년치 세금을 추정해 12로 나눈 값이에요. 실제 회사는 국세청 간이세액표로 매달 원천징수하고, 상여·수당·연금보험료 상한·원천징수 비율(80~120%)에 따라 월별 금액이 조금씩 달라질 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>2027년에는 4대보험이 얼마나 오르나요?</summary>
+        <div class="faq-a"><p>국민연금 보험료율이 9.5%에서 10.0%로(근로자 4.75%→5.0%), 장기요양보험료율이 건강보험료의 13.14%에서 13.90%로 오릅니다. 건강보험료율은 7.19%로 동결될 예정이고, 고용보험 인상안은 아직 확정되지 않았습니다.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="severance.html">퇴직금 계산기 <span class="r-arrow">→</span></a>
+        <a href="tax-card.html">카드 소득공제 <span class="r-arrow">→</span></a>
+        <a href="unemployment.html">실업급여 계산기 <span class="r-arrow">→</span></a>
+        <a href="loan.html">대출 이자 계산기 <span class="r-arrow">→</span></a>
+        <a href="housing-score.html">청약 가점 계산기 <span class="r-arrow">→</span></a>
+        <a href="index.html">전체 계산기 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">머니툴즈 · 생활·금융 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·점수는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="unemployment.html">실업급여</a>
+        <a href="tax-card.html">카드 소득공제</a>
+        <a href="loan.html">대출 이자</a>
+        <a href="housing-score.html">청약 가점</a>
+        <a href="severance.html">퇴직금</a>
+      </nav>
+      <p class="footer-copy">© 2026 머니툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/salary.js"></script>
+</body>
+</html>

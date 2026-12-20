@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>대출 이자 계산기 | 원리금균등·원금균등·만기일시 비교 | 머니툴즈</title>
+  <meta name="description" content="대출 원금·금리·기간을 넣으면 원리금균등, 원금균등, 만기일시 3가지 상환 방식의 월 상환액과 총 이자를 비교해요. 월별 상환 스케줄 표까지 무료로 확인하세요.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://lab-craft.github.io/money-tools/loan.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="머니툴즈">
+  <meta property="og:title" content="대출 이자 계산기 | 3가지 상환 방식 비교 | 머니툴즈">
+  <meta property="og:description" content="원리금균등·원금균등·만기일시를 나란히 비교하고 월 상환액과 총 이자를 확인하세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/money-tools/loan.html">
+  <meta property="og:image" content="https://lab-craft.github.io/money-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "대출 이자 계산기",
+    "url": "https://lab-craft.github.io/money-tools/loan.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "원리금균등·원금균등·만기일시 상환 방식의 월 상환액과 총 이자를 비교하는 무료 대출 이자 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "원리금균등과 원금균등은 뭐가 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "원리금균등은 매달 내는 돈(원금+이자)이 같고, 원금균등은 원금을 매달 똑같이 나눠 내서 첫 달 상환액이 가장 많고 갈수록 줄어요. 총 이자는 원금균등이 더 적어요." }
+      },
+      {
+        "@type": "Question",
+        "name": "만기일시 상환은 어떤 경우에 쓰나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "매달 이자만 내다가 만기에 원금을 한 번에 갚는 방식이에요. 당장 월 부담이 가장 적지만, 총 이자는 세 방식 중 가장 많고 만기에 목돈을 마련해야 합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "대출 이자는 어떻게 계산되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "연 이자율을 12로 나눈 월 이자율을 남은 원금에 곱해 매달 이자를 계산해요. 원리금균등의 월 상환액은 원금 × 월 이자율 × (1+월 이자율)^개월 ÷ ((1+월 이자율)^개월 - 1) 공식으로 구합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 결과와 실제 은행 상환액이 다른 이유는 뭐예요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "실제 대출은 원 단위 절사 시점, 거치기간, 변동금리, 중도상환수수료, 인지세 등에 따라 달라질 수 있어요. 이 계산기는 원리금과 이자를 원 단위로 반올림한 모의 금액입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "중도상환을 하면 이자가 줄어드나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 원금을 미리 갚으면 남은 원금이 줄어 그만큼 이후 이자가 줄어요. 다만 중도상환수수료가 있는 상품은 수수료와 절감 이자를 비교해 보세요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="머니툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-name">머니툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>대출 이자 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">3가지 상환 방식 비교</p>
+      <h1>대출 이자 계산기</h1>
+      <p class="lead">대출 원금·금리·기간을 넣으면 원리금균등, 원금균등, 만기일시의 월 상환액과 총 이자를 한눈에 비교해 드려요.</p>
+      <p class="updated-note">2026년 12월 기준 · 거치기간·중도상환수수료 제외</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field">
+        <label for="principal">대출 원금</label>
+        <div class="input-wrap">
+          <input type="text" id="principal" value="30,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint">예: 3억 원이면 <strong>30,000</strong>을 입력하세요.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="rate">연 이자율</label>
+          <div class="input-wrap">
+            <input type="text" id="rate" value="4.5" inputmode="decimal" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="termYears">상환 기간</label>
+          <div class="input-wrap">
+            <input type="text" id="termYears" value="20" inputmode="numeric" autocomplete="off">
+            <span class="unit">년</span>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">원리금균등 월 상환액</p>
+      <p class="result-value"><span id="eqPay-monthly">0원</span></p>
+      <p class="result-sub">총 이자 <strong id="eqPay-interest">0원</strong> · 총 상환액 <strong id="eqPay-total">0원</strong></p>
+      <div class="result-badges">
+        <span class="badge badge--blue">상환 기간 <span id="out-term-months">240개월 (20년)</span></span>
+        <span class="badge">원리금균등 = 매월 같은 금액</span>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="compare-title">
+      <h2 class="section-title mt-0" id="compare-title">3가지 상환 방식 비교</h2>
+      <div class="compare-list" id="compare-body"></div>
+      <p class="table-note" id="loan-tip"></p>
+    </section>
+
+    <section class="card section" aria-labelledby="schedule-title">
+      <h2 class="section-title mt-0" id="schedule-title">월별 상환 스케줄</h2>
+      <div class="tabs" role="tablist" aria-label="상환 방식 선택">
+        <button type="button" role="tab" aria-selected="true" data-loan-tab="equalPayment" id="tab-equalPayment" aria-controls="panel-equalPayment">원리금균등</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-loan-tab="equalPrincipal" id="tab-equalPrincipal" aria-controls="panel-equalPrincipal">원금균등</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-loan-tab="bullet" id="tab-bullet" aria-controls="panel-bullet">만기일시</button>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" id="panel-equalPayment" aria-labelledby="tab-equalPayment">
+        <div class="table-wrap table-wrap--scroll">
+          <table class="data data--compact">
+            <thead><tr><th scope="col">회차</th><th scope="col" class="num">월 상환액</th><th scope="col" class="num">원금</th><th scope="col" class="num">이자</th><th scope="col" class="num">남은 원금</th></tr></thead>
+            <tbody id="tbody-equalPayment"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-equalPrincipal" aria-labelledby="tab-equalPrincipal" hidden>
+        <div class="table-wrap table-wrap--scroll">
+          <table class="data data--compact">
+            <thead><tr><th scope="col">회차</th><th scope="col" class="num">월 상환액</th><th scope="col" class="num">원금</th><th scope="col" class="num">이자</th><th scope="col" class="num">남은 원금</th></tr></thead>
+            <tbody id="tbody-equalPrincipal"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-bullet" aria-labelledby="tab-bullet" hidden>
+        <div class="table-wrap table-wrap--scroll">
+          <table class="data data--compact">
+            <thead><tr><th scope="col">회차</th><th scope="col" class="num">월 상환액</th><th scope="col" class="num">원금</th><th scope="col" class="num">이자</th><th scope="col" class="num">남은 원금</th></tr></thead>
+            <tbody id="tbody-bullet"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="table-note">※ 금액 단위는 원, 매달 같은 날 상환한다고 가정했어요. 실제 상환 스케줄은 금융사 계산 방식에 따라 1~2원 차이가 날 수 있어요.</p>
+    </section>
+
+    <div data-cpa-slot="loan">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">상환 방식별 특징</h2>
+      <div class="table-wrap">
+        <table class="data data--plain">
+          <thead>
+            <tr><th scope="col">방식</th><th scope="col">월 상환액</th><th scope="col">총 이자</th><th scope="col">이런 분께</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>원리금균등</td><td>매월 동일</td><td>중간</td><td>매달 부담을 일정하게 유지하고 싶을 때</td></tr>
+            <tr><td>원금균등</td><td>첫 달이 가장 많고 점점 감소</td><td>가장 적음</td><td>초반 상환 여력이 있고 이자를 아끼고 싶을 때</td></tr>
+            <tr><td>만기일시</td><td>이자만 (원금은 만기)</td><td>가장 많음</td><td>단기 자금·당장 월 부담을 낮춰야 할 때</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="summary-box">
+        <h3>계산 공식</h3>
+        <ul>
+          <li><strong>월 이자</strong> = 남은 원금 × (연 이자율 ÷ 12)</li>
+          <li><strong>원리금균등 월 상환액</strong> = 원금 × r × (1+r)<sup>n</sup> ÷ ((1+r)<sup>n</sup> − 1)</li>
+          <li><strong>원금균등 월 원금</strong> = 원금 ÷ n, 이자는 매달 남은 원금에 부과</li>
+          <li><strong>만기일시</strong> = 매달 이자만 납부, 마지막 달에 원금 전액 + 이자</li>
+        </ul>
+        <p style="margin-top:6px">(r = 월 이자율, n = 상환 개월 수)</p>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon">!</span>
+        <span><strong>이 계산기는 원리금만 계산해요.</strong> 실제 대출에는 인지세, 중도상환수수료, 근저당 설정비, 변동금리 조건 등이 더해질 수 있으니 금융사 상환계획표와 함께 확인하세요.</span>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>원리금균등과 원금균등은 뭐가 다른가요?</summary>
+        <div class="faq-a"><p>원리금균등은 매달 내는 돈(원금+이자)이 같고, 원금균등은 원금을 매달 똑같이 나눠 내서 첫 달 상환액이 가장 많고 갈수록 줄어요. 총 이자는 원금균등이 더 적어요.</p></div>
+      </details>
+      <details>
+        <summary>만기일시 상환은 어떤 경우에 쓰나요?</summary>
+        <div class="faq-a"><p>매달 이자만 내다가 만기에 원금을 한 번에 갚는 방식이에요. 당장 월 부담이 가장 적지만, 총 이자는 세 방식 중 가장 많고 만기에 목돈을 마련해야 합니다.</p></div>
+      </details>
+      <details>
+        <summary>대출 이자는 어떻게 계산되나요?</summary>
+        <div class="faq-a"><p>연 이자율을 12로 나눈 월 이자율을 남은 원금에 곱해 매달 이자를 계산해요. 원리금균등의 월 상환액은 원금 × 월 이자율 × (1+월 이자율)<sup>개월</sup> ÷ ((1+월 이자율)<sup>개월</sup> − 1) 공식으로 구합니다.</p></div>
+      </details>
+      <details>
+        <summary>계산 결과와 실제 은행 상환액이 다른 이유는 뭐예요?</summary>
+        <div class="faq-a"><p>실제 대출은 원 단위 절사 시점, 거치기간, 변동금리, 중도상환수수료, 인지세 등에 따라 달라질 수 있어요. 이 계산기는 원리금과 이자를 원 단위로 반올림한 모의 금액입니다.</p></div>
+      </details>
+      <details>
+        <summary>중도상환을 하면 이자가 줄어드나요?</summary>
+        <div class="faq-a"><p>네. 원금을 미리 갚으면 남은 원금이 줄어 그만큼 이후 이자가 줄어요. 다만 중도상환수수료가 있는 상품은 수수료와 절감 이자를 비교해 보세요.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="salary.html">연봉 실수령액 <span class="r-arrow">→</span></a>
+        <a href="housing-score.html">청약 가점 계산기 <span class="r-arrow">→</span></a>
+        <a href="tax-card.html">카드 소득공제 <span class="r-arrow">→</span></a>
+        <a href="severance.html">퇴직금 계산기 <span class="r-arrow">→</span></a>
+        <a href="unemployment.html">실업급여 계산기 <span class="r-arrow">→</span></a>
+        <a href="index.html">전체 계산기 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">머니툴즈 · 생활·금융 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·점수는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="unemployment.html">실업급여</a>
+        <a href="tax-card.html">카드 소득공제</a>
+        <a href="loan.html">대출 이자</a>
+        <a href="housing-score.html">청약 가점</a>
+        <a href="severance.html">퇴직금</a>
+      </nav>
+      <p class="footer-copy">© 2026 머니툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/loan.js"></script>
+</body>
+</html>
