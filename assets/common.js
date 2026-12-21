@@ -86,11 +86,18 @@
         } catch (e) {}
         if (!scriptLoaded) {
           scriptLoaded = true;
-          var s = document.createElement("script");
-          s.async = true;
-          s.crossOrigin = "anonymous";
-          s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ads.client);
-          document.head.appendChild(s);
+          // <head>에 애드센스 스크립트가 이미 있으면 중복으로 넣지 않는다
+          var hasScript = false;
+          try {
+            hasScript = !!document.querySelector('script[src*="adsbygoogle.js"]');
+          } catch (e) {}
+          if (!hasScript) {
+            var s = document.createElement("script");
+            s.async = true;
+            s.crossOrigin = "anonymous";
+            s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ads.client);
+            document.head.appendChild(s);
+          }
         }
       } else if (ads.showPlaceholders) {
         el.innerHTML =

@@ -18,14 +18,14 @@ window.CALC_CONFIG = {
 
   // ── Google AdSense ──────────────────────────────────────────
   adsense: {
-    client: "", // 예: "ca-pub-1234567890123456"
+    client: "ca-pub-8457647219544588", // Google AdSense 게시자 ID
     slots: {
-      top: "",    // 예: "1111111111"
-      bottom: ""  // 예: "2222222222"
+      top: "8148210337",    // 계산기 상단 반응형
+      bottom: "2831983675"  // 계산기 하단 반응형
     },
     // ID를 넣기 전 미리보기용 회색 '광고 영역' 박스 표시 여부.
     // 실제 광고를 붙인 뒤에는 false로 바꾸면 여백이 사라집니다.
-    showPlaceholders: true
+    showPlaceholders: false
   },
 
   // ── 제휴(CPA) CTA 박스 ──────────────────────────────────────
