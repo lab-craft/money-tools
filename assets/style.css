@@ -484,6 +484,12 @@ button, input, select, textarea {
 .toggle input:checked + .switch { background: var(--blue); }
 .toggle input:checked + .switch::after { transform: translateX(18px); }
 .toggle input:focus-visible + .switch { outline: 3px solid rgba(49, 130, 246, 0.45); }
+/* .field > label 규칙(display:block)보다 우선하도록 토글 라벨은 flex 유지 */
+.field > label.toggle {
+  display: flex;
+  margin-bottom: 0;
+}
+.toggle .switch { display: block; }
 
 details.advanced {
   margin-top: 14px;
