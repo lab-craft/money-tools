@@ -566,11 +566,385 @@
     };
   }
 
+  /* ═════════════════════════ 7. 연말정산 예상 환급액 (2026년 귀속) ═════════════════════════ */
+
+  var YEAREND_RULES = {
+    "2026": {
+      label: "2026년 귀속 (2027년 1~2월 정산)",
+      basicPerPerson: 1500000,     // 인적공제 1명당 150만 원
+      childCredit1: 250000,        // 자녀 1명 25만 원 (2026년 귀속: 9세 이상, 2017년생 제외)
+      childCredit2: 550000,        // 자녀 2명 55만 원
+      childCreditExtra: 400000,    // 3명 이상: 55만 원 + 1명당 40만 원
+      pensionRateLow: 0.15,        // 총급여 5,500만 원 이하 15%
+      pensionRateHigh: 0.12,       // 5,500만 원 초과 12%
+      pensionIncomeThreshold: 55000000,
+      pensionLimitSaving: 6000000, // 연금저축만 납입 시 한도 600만 원
+      pensionLimitAll: 9000000,    // 연금저축 + IRP 합산 한도 900만 원
+      medicalRate: 0.15,
+      medicalThresholdRate: 0.03,  // 총급여 3% 초과분
+      medicalLimit: 7000000,       // 부양가족 의료비 한도 700만 원
+      rentRateLow: 0.17,           // 총급여 5,500만 원 이하 17%
+      rentRateHigh: 0.15,          // 8,000만 원 이하 15%
+      rentIncomeLimit: 80000000,
+      rentLimit: 10000000,         // 연 1,000만 원 한도
+      donationThreshold: 10000000,
+      donationRateLow: 0.15,
+      donationRateHigh: 0.30,
+      standardCredit: 130000        // 표준세액공제 13만 원
+    }
+  };
+
+  // 근로소득세액공제 (산출세액 기준, 총급여별 한도)
+  function earnedIncomeTaxCredit(computedTax, gross) {
+    if (computedTax <= 0) return 0;
+    var credit = computedTax <= 1300000
+      ? computedTax * 0.55
+      : 715000 + (computedTax - 1300000) * 0.30;
+    var limit =
+      gross <= 33000000 ? 740000 :
+      gross <= 70000000 ? 660000 :
+      gross <= 120000000 ? 500000 : 200000;
+    return Math.floor(Math.min(credit, limit));
+  }
+
+  // 연말정산 결정세액 계산 (특별공제 시나리오 vs 표준세액공제 시나리오 중 유리한 쪽)
+  function yearendDetermine(gross, basic, pensionIns, specialIns, cardTotal, extra) {
+    var R = YEAREND_RULES["2026"];
+    var earnedDed = earnedIncomeDeduction(gross);
+    var earnedIncome = Math.max(0, gross - earnedDed);
+    var baseBefore = Math.max(0, earnedIncome - basic - pensionIns - cardTotal);
+
+    // 시나리오 A — 특별소득공제(건강·장기요양·고용보험료) + 특별세액공제(의료비·기부금) + 월세세액공제
+    var taxBaseA = Math.max(0, baseBefore - specialIns);
+    var computedA = incomeTaxAmount(taxBaseA);
+    var earnedCreditA = earnedIncomeTaxCredit(computedA, gross);
+    var totalCreditA = earnedCreditA + extra.child + extra.pension + extra.medical + extra.rent + extra.donation;
+    var determinedA = Math.max(0, computedA - totalCreditA);
+
+    // 시나리오 B — 표준세액공제 13만 원 (특별소득공제·특별세액공제·월세 미적용)
+    var taxBaseB = baseBefore;
+    var computedB = incomeTaxAmount(taxBaseB);
+    var earnedCreditB = earnedIncomeTaxCredit(computedB, gross);
+    var totalCreditB = earnedCreditB + extra.child + extra.pension + R.standardCredit;
+    var determinedB = Math.max(0, computedB - totalCreditB);
+
+    var useStandard = determinedB < determinedA;
+    var taxBase = useStandard ? taxBaseB : taxBaseA;
+    var computedTax = useStandard ? computedB : computedA;
+    var earnedCredit = useStandard ? earnedCreditB : earnedCreditA;
+    var standardCredit = useStandard ? R.standardCredit : 0;
+    var specialDeduction = useStandard ? 0 : specialIns;
+    var medicalCredit = useStandard ? 0 : extra.medical;
+    var rentCredit = useStandard ? 0 : extra.rent;
+    var donationCredit = useStandard ? 0 : extra.donation;
+    var determined = Math.min(determinedA, determinedB);
+
+    return {
+      earnedDed: earnedDed,
+      earnedIncome: earnedIncome,
+      baseBefore: baseBefore,
+      taxBase: taxBase,
+      computedTax: computedTax,
+      earnedCredit: earnedCredit,
+      childCredit: extra.child,
+      pensionCredit: extra.pension,
+      medicalCredit: medicalCredit,
+      rentCredit: rentCredit,
+      donationCredit: donationCredit,
+      standardCredit: standardCredit,
+      specialDeduction: specialDeduction,
+      totalCredit: earnedCredit + extra.child + extra.pension + medicalCredit + rentCredit + donationCredit + standardCredit,
+      determinedTax: determined,
+      useStandard: useStandard,
+      determinedA: determinedA,
+      determinedB: determinedB
+    };
+  }
+
+  function calcYearendRefund(opts) {
+    opts = opts || {};
+    var R = YEAREND_RULES["2026"];
+    var gross = Math.max(0, num(opts.gross));
+    var family = clamp(Math.round(num(opts.family) || 1), 1, 11);
+    var children = clamp(Math.round(num(opts.children) || 0), 0, 6);
+    var credit = Math.max(0, num(opts.credit));
+    var debit = Math.max(0, num(opts.debit));
+    var traditional = Math.max(0, num(opts.traditional));
+    var transit = Math.max(0, num(opts.transit));
+    var pension = Math.max(0, num(opts.pension));
+    var pensionWithIrp = opts.pensionWithIrp !== false;
+    var medical = Math.max(0, num(opts.medical));
+    var rent = Math.max(0, num(opts.rent));
+    var rentEligible = opts.rentEligible !== false;
+    var donation = Math.max(0, num(opts.donation));
+    var paidInput = Math.max(0, num(opts.paidIncomeTax));
+
+    // 4대보험료 (근로자 부담) — 급여만으로 자동 추정
+    var sal = calcSalary({ annualGross: gross, family: family, meal: false, year: "2026" });
+    var pensionIns = sal.monthly.pension * 12; // 국민연금 = 연금보험료 공제 (표준세액공제와 중복 가능)
+    var specialIns = (sal.monthly.health + sal.monthly.ltc + sal.monthly.employment) * 12; // 특별소득공제
+
+    // 신용카드 등 소득공제 (2026년 사용분)
+    var card = calcCardDeduction({
+      gross: gross, credit: credit, debit: debit, traditional: traditional, transit: transit,
+      culture: 0, children: children, ruleYear: "2026"
+    });
+
+    var basic = R.basicPerPerson * family;
+
+    // 자녀세액공제
+    var childCredit = 0;
+    if (children === 1) childCredit = R.childCredit1;
+    else if (children === 2) childCredit = R.childCredit2;
+    else if (children >= 3) childCredit = R.childCredit2 + R.childCreditExtra * (children - 2);
+
+    // 연금계좌 세액공제
+    var pensionLimit = pensionWithIrp ? R.pensionLimitAll : R.pensionLimitSaving;
+    var pensionBase = Math.min(pension, pensionLimit);
+    var pensionRate = gross <= R.pensionIncomeThreshold ? R.pensionRateLow : R.pensionRateHigh;
+    var pensionCredit = Math.floor(pensionBase * pensionRate);
+
+    // 의료비 세액공제 (총급여 3% 초과분, 부양가족 한도 700만 원)
+    var medicalExcess = Math.max(0, medical - gross * R.medicalThresholdRate);
+    var medicalBase = Math.min(medicalExcess, R.medicalLimit);
+    var medicalCredit = Math.floor(medicalBase * R.medicalRate);
+
+    // 월세 세액공제
+    var rentBase = (rentEligible && gross <= R.rentIncomeLimit) ? Math.min(rent, R.rentLimit) : 0;
+    var rentRate = gross <= R.pensionIncomeThreshold ? R.rentRateLow : R.rentRateHigh;
+    var rentCredit = Math.floor(rentBase * rentRate);
+
+    // 기부금 세액공제 (1천만 원 이하 15%, 초과분 30%)
+    var donationCredit = Math.floor(
+      Math.min(donation, R.donationThreshold) * R.donationRateLow +
+      Math.max(0, donation - R.donationThreshold) * R.donationRateHigh
+    );
+
+    var extra = { child: childCredit, pension: pensionCredit, medical: medicalCredit, rent: rentCredit, donation: donationCredit };
+    var res = yearendDetermine(gross, basic, pensionIns, specialIns, card.total, extra);
+
+    // 기납부세액 자동 추정 — 급여만 기준(기본공제·4대보험·근로소득세액공제만 반영, 카드·자녀·연금 등 없음)
+    var baseExtra = { child: 0, pension: 0, medical: 0, rent: 0, donation: 0 };
+    var baseline = yearendDetermine(gross, basic, pensionIns, specialIns, 0, baseExtra);
+
+    var autoPaid = !(paidInput > 0);
+    var paidIncomeTax = autoPaid ? baseline.determinedTax : Math.round(paidInput);
+    var paidLocalTax = floor10(paidIncomeTax * 0.1);
+    var totalPaid = paidIncomeTax + paidLocalTax;
+
+    var localTax = floor10(res.determinedTax * 0.1);
+    var totalDetermined = res.determinedTax + localTax;
+    var diff = totalPaid - totalDetermined;
+
+    return {
+      valid: gross > 0,
+      gross: gross,
+      family: family,
+      children: children,
+      basicDeduction: basic,
+      earnedDeduction: res.earnedDed,
+      earnedIncome: res.earnedIncome,
+      pensionInsurance: pensionIns,
+      specialInsurance: specialIns,
+      cardDeduction: card.total,
+      cardThreshold: card.threshold,
+      cardEligible: card.eligible,
+      pensionBase: pensionBase,
+      pensionRate: pensionRate,
+      pensionCredit: res.pensionCredit,
+      childCredit: res.childCredit,
+      medicalCredit: res.medicalCredit,
+      medicalBase: medicalBase,
+      rentCredit: res.rentCredit,
+      rentBase: rentBase,
+      donationCredit: res.donationCredit,
+      earnedCredit: res.earnedCredit,
+      standardCredit: res.standardCredit,
+      specialDeduction: res.specialDeduction,
+      totalCredit: res.totalCredit,
+      taxableBase: res.taxBase,
+      computedTax: res.computedTax,
+      determinedTax: res.determinedTax,
+      localTax: localTax,
+      totalDetermined: totalDetermined,
+      useStandard: res.useStandard,
+      marginalRate: marginalRate(res.taxBase),
+      effectiveRate: gross > 0 ? totalDetermined / gross : 0,
+      autoPaid: autoPaid,
+      paidIncomeTax: paidIncomeTax,
+      paidLocalTax: paidLocalTax,
+      totalPaid: totalPaid,
+      diff: diff,
+      refund: diff > 0 ? diff : 0,
+      extraPayment: diff < 0 ? -diff : 0
+    };
+  }
+
+  /* ═════════════════════════ 8. 주휴수당 ═════════════════════════ */
+
+  var WEEKLY_RULES = {
+    "2026": { label: "2026년", minWage: 10320 },
+    "2027": { label: "2027년", minWage: 10700 }
+  };
+
+  function calcWeeklyAllowance(opts) {
+    opts = opts || {};
+    var wage = Math.max(0, num(opts.hourlyWage));
+    var weeklyHoursInput = Math.max(0, num(opts.weeklyHours));
+    var attended = opts.attended !== false;
+    var weekWeeks = 365 / 7 / 12; // 월 평균 주 수 4.3452…
+
+    // 주 40시간을 넘는 소정근로시간은 주휴 계산에서 40시간 상한 (초과분은 연장근로)
+    var weeklyHours = Math.min(weeklyHoursInput, 40);
+    var over40 = Math.max(0, weeklyHoursInput - 40);
+    var meets15 = weeklyHoursInput >= 15;
+    var eligible = meets15 && attended && wage > 0 && weeklyHoursInput > 0;
+
+    var holidayHours = eligible ? (weeklyHours / 40) * 8 : 0;
+    var weeklyAllowance = Math.round(holidayHours * wage);
+    var weeklyWorkPay = Math.round(weeklyHoursInput * wage);
+    var weeklyPay = weeklyWorkPay + weeklyAllowance;
+    var monthlyAllowance = Math.round(weeklyAllowance * weekWeeks);
+    var monthlyPay = Math.round(weeklyPay * weekWeeks);
+    var effectiveHourly = weeklyHoursInput > 0 ? weeklyPay / weeklyHoursInput : 0;
+    var monthlyHours = (weeklyHoursInput + holidayHours) * weekWeeks;
+
+    return {
+      hourlyWage: wage,
+      weeklyHoursInput: weeklyHoursInput,
+      weeklyHours: weeklyHours,
+      over40: over40,
+      attended: attended,
+      meets15: meets15,
+      eligible: eligible,
+      holidayHours: holidayHours,
+      weeklyAllowance: weeklyAllowance,
+      weeklyWorkPay: weeklyWorkPay,
+      weeklyPay: weeklyPay,
+      monthlyAllowance: monthlyAllowance,
+      monthlyPay: monthlyPay,
+      effectiveHourly: effectiveHourly,
+      monthlyHours: monthlyHours,
+      belowMinWage: wage > 0 && wage < WEEKLY_RULES["2026"].minWage
+    };
+  }
+
+  /* ═════════════════════════ 9. 예적금 이자 ═════════════════════════ */
+
+  function calcSavings(opts) {
+    opts = opts || {};
+    var product = opts.product === "installment" ? "installment" : "deposit";
+    var amount = Math.max(0, num(opts.amount)); // 예금: 원금, 적금: 월 납입액
+    var annualRate = Math.max(0, num(opts.annualRate));
+    var months = clamp(Math.round(num(opts.months) || 12), 1, 600);
+    var compound = !!opts.compound;
+    var taxType = opts.taxType === "exempt" ? "exempt" : "general";
+    var r = annualRate / 100;
+
+    function interestFor(taxTypeKey) {
+      var principal, grossInterest;
+      if (product === "deposit") {
+        principal = amount;
+        if (compound) grossInterest = amount * (Math.pow(1 + r, months / 12) - 1);
+        else grossInterest = amount * r * (months / 12);
+      } else {
+        principal = amount * months;
+        if (compound) {
+          // 월복리 (매월 초 납입 가정)
+          var i = r / 12;
+          var fv = i === 0 ? amount * months : amount * ((Math.pow(1 + i, months) - 1) / i) * (1 + i);
+          grossInterest = fv - principal;
+        } else {
+          // 단리: 첫 회차가 months개월, 마지막 회차가 1개월 이자
+          grossInterest = amount * r * ((months * (months + 1)) / 2) / 12;
+        }
+      }
+      grossInterest = Math.max(0, Math.round(grossInterest));
+      var incomeTax = 0, localTax = 0, tax = 0;
+      if (taxTypeKey === "general") {
+        incomeTax = floor10(grossInterest * 0.14);
+        localTax = floor10(incomeTax * 0.1);
+        tax = incomeTax + localTax;
+      }
+      var netInterest = grossInterest - tax;
+      return {
+        principal: principal,
+        grossInterest: grossInterest,
+        incomeTax: incomeTax,
+        localTax: localTax,
+        tax: tax,
+        netInterest: netInterest,
+        maturity: principal + netInterest
+      };
+    }
+
+    var chosen = interestFor(taxType);
+    var general = interestFor("general");
+    var exempt = interestFor("exempt");
+
+    return {
+      product: product,
+      amount: amount,
+      annualRate: annualRate,
+      months: months,
+      compound: compound,
+      taxType: taxType,
+      principal: chosen.principal,
+      grossInterest: chosen.grossInterest,
+      incomeTax: chosen.incomeTax,
+      localTax: chosen.localTax,
+      tax: chosen.tax,
+      netInterest: chosen.netInterest,
+      maturity: chosen.maturity,
+      returnRate: chosen.principal > 0 ? chosen.grossInterest / chosen.principal : 0,
+      netReturnRate: chosen.principal > 0 ? chosen.netInterest / chosen.principal : 0,
+      annualizedNetRate: chosen.principal > 0 && months > 0 ? (chosen.netInterest / chosen.principal) * (12 / months) : 0,
+      general: general,
+      exempt: exempt
+    };
+  }
+
+  /* ═════════════════════════ 10. 부가세 (VAT) ═════════════════════════ */
+
+  function applyRounding(v, mode) {
+    if (mode === "round") return Math.round(v);
+    if (mode === "ceil") return Math.ceil(v - 1e-9);
+    return Math.floor(v + 1e-9);
+  }
+
+  function calcVat(opts) {
+    opts = opts || {};
+    var mode = opts.mode === "total" ? "total" : "supply";
+    var rounding = opts.rounding === "round" ? "round" : opts.rounding === "ceil" ? "ceil" : "floor";
+    var amount = Math.max(0, Math.round(num(opts.amount)));
+    var supply, vat, total;
+    if (mode === "supply") {
+      supply = amount;
+      vat = applyRounding(supply * 0.1, rounding);
+      total = supply + vat;
+    } else {
+      total = amount;
+      supply = applyRounding(total / 1.1, rounding);
+      vat = total - supply;
+    }
+    return {
+      mode: mode,
+      rounding: rounding,
+      rate: 0.1,
+      amount: amount,
+      supply: supply,
+      vat: vat,
+      total: total
+    };
+  }
+
   return {
     // 규칙/상수 (페이지 안내문에서도 사용)
     SALARY_RULES: SALARY_RULES,
     UNEMPLOYMENT_RULES: UNEMPLOYMENT_RULES,
     TAX_BRACKETS: TAX_BRACKETS,
+    YEAREND_RULES: YEAREND_RULES,
+    WEEKLY_RULES: WEEKLY_RULES,
     // 계산 함수
     calcSalary: calcSalary,
     calcUnemployment: calcUnemployment,
@@ -580,11 +954,16 @@
     buildLoanSchedule: buildLoanSchedule,
     calcHousingScore: calcHousingScore,
     calcSeverance: calcSeverance,
+    calcYearendRefund: calcYearendRefund,
+    calcWeeklyAllowance: calcWeeklyAllowance,
+    calcSavings: calcSavings,
+    calcVat: calcVat,
     // 유틸
     helpers: {
       earnedIncomeDeduction: earnedIncomeDeduction,
       incomeTaxAmount: incomeTaxAmount,
       marginalRate: marginalRate,
+      earnedIncomeTaxCredit: earnedIncomeTaxCredit,
       parseDateLocal: parseDateLocal,
       floor10: floor10
     }

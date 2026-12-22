@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2026 연말정산 예상 환급액 계산기 | 카드·연금·월세·의료비 공제 반영 | 머니툴즈</title>
+  <meta name="description" content="2026년 귀속 연말정산 예상 환급액을 계산해 보세요. 총급여·부양가족·자녀·신용카드·체크카드·연금저축·IRP·의료비·월세·기부금을 넣으면 결정세액과 환급(추가 납부)액을 바로 계산해요. 2026년 개정 세법 반영.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="google-adsense-account" content="ca-pub-8457647219544588">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8457647219544588" crossorigin="anonymous"></script>
+  <link rel="canonical" href="https://lab-craft.github.io/money-tools/year-end-tax.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="머니툴즈">
+  <meta property="og:title" content="2026 연말정산 예상 환급액 계산기 | 머니툴즈">
+  <meta property="og:description" content="카드·연금·월세·의료비 공제를 반영해 2026년 귀속 연말정산 예상 환급액을 10초 만에 계산하세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/money-tools/year-end-tax.html">
+  <meta property="og:image" content="https://lab-craft.github.io/money-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2026 연말정산 예상 환급액 계산기",
+    "url": "https://lab-craft.github.io/money-tools/year-end-tax.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "총급여·부양가족·자녀·신용카드·연금계좌·의료비·월세·기부금을 반영해 연말정산 결정세액과 예상 환급액을 계산하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "연말정산 환급액은 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "결정세액(1년 동안 최종 부담할 세금)이 기납부세액(회사가 매달 원천징수한 세금)보다 적으면 그 차이만큼 돌려받아요. 결정세액 = 산출세액 − 근로소득세액공제 − 자녀·연금·의료비·월세·기부금 세액공제 − 표준세액공제이고, 지방소득세는 결정세액의 10%예요." }
+      },
+      {
+        "@type": "Question",
+        "name": "기납부세액은 어떻게 입력하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "급여명세서나 원천징수영수증의 1년간 기납부 소득세 합계를 입력하면 돼요. 비워 두면 급여만 기준으로 자동 추정해요. 회사가 국세청 간이세액표로 원천징수하기 때문에 실제 기납부세액은 원천징수 비율(80~120%)에 따라 조금 달라질 수 있어요." }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 귀속 연말정산은 2025년과 무엇이 달라졌나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "신용카드 등 소득공제 기본한도가 자녀 수에 따라 늘어요(총급여 7천만 원 이하: 1명 350만 원, 2명 이상 400만 원). 월세 세액공제는 주소지를 달리하는 무주택 맞벌이 부부가 각각 받을 수 있고(합산 연 1,000만 원), 자녀세액공제 대상 나이는 9세 이상(2017년생 제외)으로 바뀌었어요. 연금계좌 세액공제 한도는 연금저축 600만 원 + IRP 합산 900만 원이에요." }
+      },
+      {
+        "@type": "Question",
+        "name": "표준세액공제 13만 원은 언제 적용되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "건강·고용보험료 같은 특별소득공제, 보험료·의료비·교육비·기부금 같은 특별세액공제, 월세 세액공제를 적용하지 않을 때 받는 13만 원 공제예요. 이 계산기는 특별공제를 적용한 경우와 표준세액공제를 적용한 경우 중 세금이 더 적은 쪽을 자동으로 골라요. 자녀세액공제와 연금계좌 세액공제는 표준세액공제와 중복 적용돼요." }
+      },
+      {
+        "@type": "Question",
+        "name": "자녀세액공제는 자녀가 몇 명일 때 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2026년 귀속 기준으로 자녀 1명 25만 원, 2명 55만 원, 3명 이상은 55만 원 + 2명 초과 1명당 40만 원이에요. 대상은 기본공제대상 자녀 중 9세 이상(2017년생은 제외)이에요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="머니툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-name">머니툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+        <a href="https://lab-craft.github.io/life-tools/">라이프툴즈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>연말정산 예상 환급액 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">2026년 귀속 · 2027년 1~2월 정산</p>
+      <h1>2026 연말정산 예상 환급액 계산기</h1>
+      <p class="lead">총급여와 카드·연금·의료비·월세·기부금 지출을 넣으면 2026년 귀속 연말정산 결정세액과 예상 환급액(또는 추가 납부액)을 바로 계산해요.</p>
+      <p class="updated-note">2026년 12월 기준 · 2026년 귀속 세법(2026.4.21. 개정 반영) · 2026년 최저임금 등 공개 요율 기준</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field">
+        <label for="gross">연간 총급여 (비과세 제외)</label>
+        <div class="input-wrap">
+          <input type="text" id="gross" value="5000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint">예: 연봉 5,000만 원이면 <strong>5000</strong>. 비과세 식대 등을 뺀 과세 급여 기준이에요.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="family">공제대상 가족 수 (본인 포함)</label>
+          <div class="input-wrap">
+            <select id="family">
+              <option value="1" selected>1명 (본인만)</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+              <option value="6">6명</option>
+              <option value="7">7명</option>
+              <option value="8">8명</option>
+              <option value="9">9명</option>
+              <option value="10">10명</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="children">자녀세액공제 대상 자녀 수</label>
+          <div class="input-wrap">
+            <select id="children">
+              <option value="0" selected>0명</option>
+              <option value="1">1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명</option>
+              <option value="4">4명</option>
+              <option value="5">5명</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-8px 0 16px">기본공제는 1명당 150만 원. 자녀세액공제는 2026년 귀속 기준 <strong>9세 이상(2017년생 제외)</strong> 자녀가 대상이에요.</p>
+
+      <div class="field">
+        <label for="credit">신용카드 사용액 (연간)</label>
+        <div class="input-wrap">
+          <input type="text" id="credit" value="15,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="debit">체크카드·현금영수증·선불카드 사용액 (연간)</label>
+        <div class="input-wrap">
+          <input type="text" id="debit" value="6,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="traditional">전통시장 사용액</label>
+          <div class="input-wrap">
+            <input type="text" id="traditional" value="600,000" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="transit">대중교통 사용액</label>
+          <div class="input-wrap">
+            <input type="text" id="transit" value="1,200,000" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-8px 0 16px">카드 소득공제는 총급여의 25%를 넘는 사용분부터 적용돼요(신용 15% · 체크·현금 30% · 전통시장·대중교통 40%).</p>
+
+      <div class="field">
+        <label for="pension">연금계좌 납입액 (연간)</label>
+        <div class="input-wrap">
+          <input type="text" id="pension" value="3,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-hint">연금저축·IRP에 넣은 금액. 총급여 5,500만 원 이하 15%, 초과 12% 세액공제(합산 최대 900만 원).</p>
+      </div>
+
+      <div class="field">
+        <label class="toggle" for="pensionIrp">
+          <span class="toggle-text">
+            <strong>IRP 합산 (한도 900만 원)</strong>
+            <small>끄면 연금저축만 납입한 것으로 보고 한도 600만 원을 적용해요</small>
+          </span>
+          <input type="checkbox" id="pensionIrp" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="medical">의료비 지출액 (연간)</label>
+        <div class="input-wrap">
+          <input type="text" id="medical" value="1,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-hint">총급여 3%를 넘는 금액의 15%. 일반 부양가족 의료비는 연 700만 원 한도예요.</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="rent">월세액 (연간)</label>
+          <div class="input-wrap">
+            <input type="text" id="rent" value="0" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="donation">기부금 (연간)</label>
+          <div class="input-wrap">
+            <input type="text" id="donation" value="0" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">원</span>
+          </div>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-8px 0 16px">월세는 연 1,000만 원 한도로 15%(총급여 5,500만 원 이하 17%) 세액공제. 월세 70만 원 × 12개월이면 <strong>8,400,000</strong>.</p>
+
+      <div class="field">
+        <label class="toggle" for="rentEligible">
+          <span class="toggle-text">
+            <strong>월세 세액공제 요건 충족</strong>
+            <small>과세기간 종료일 현재 무주택 세대주(또는 세대원)·총급여 8,000만 원 이하·국민주택규모 또는 기준시가 4억 원 이하 주택</small>
+          </span>
+          <input type="checkbox" id="rentEligible" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="field">
+        <label for="paidIncomeTax">기납부 소득세 (선택)</label>
+        <div class="input-wrap">
+          <input type="text" id="paidIncomeTax" value="" inputmode="numeric" data-comma="true" placeholder="비우면 자동 추정" autocomplete="off">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint">급여명세서·원천징수영수증의 1년간 기납부 <strong>소득세</strong> 합계. 비워 두면 급여만 기준으로 자동 추정해요(지방소득세는 자동으로 10% 더해요).</p>
+      </div>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label" id="out-result-label">예상 환급액</p>
+      <p class="result-value"><span id="out-refund">0</span><span class="unit-text">원</span></p>
+      <p class="result-sub">결정세액 <strong id="out-determined">0원</strong> · 기납부세액 <strong id="out-paid">0원</strong><span id="out-paid-note"></span></p>
+      <div class="result-badges">
+        <span class="badge" id="out-status-badge">대기</span>
+        <span class="badge">과세표준 <span id="out-taxable">0원</span></span>
+        <span class="badge">산출세액 <span id="out-computed">0원</span></span>
+        <span class="badge">실효세율 <span id="out-effective-rate">0%</span></span>
+        <span class="badge badge--blue" id="out-standard-badge">-</span>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="breakdown-title">
+      <h2 class="section-title mt-0" id="breakdown-title">계산 과정</h2>
+      <ul class="breakdown" id="yearend-breakdown"></ul>
+      <div class="summary-box">
+        <h3>한 줄 계산</h3>
+        <p id="out-formula">-</p>
+      </div>
+      <div id="yearend-note"></div>
+    </section>
+
+    <div data-cpa-slot="year-end-tax">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">2026년 귀속 연말정산 공제 한눈에 보기</h2>
+
+      <div class="table-wrap">
+        <table class="data data--plain data--wrap">
+          <caption>소득공제·세액공제 주요 한도 (2026년 귀속)</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">공제 방식</th><th scope="col">한도</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>기본공제</td><td>1명당 150만 원 소득공제</td><td>제한 없음</td></tr>
+            <tr><td>신용카드 등 소득공제</td><td>총급여 25% 초과분: 신용 15% · 체크·현금 30% · 전통시장·대중교통 40%</td><td>기본 300만(7천 초과 250만) + 자녀 1명 50만(7천 초과 25만) · 추가 300만/200만</td></tr>
+            <tr><td>연금계좌 세액공제</td><td>총급여 5,500만 이하 15% · 초과 12%</td><td>연금저축 600만 원 + IRP 합산 900만 원</td></tr>
+            <tr><td>의료비 세액공제</td><td>총급여 3% 초과분의 15%</td><td>부양가족 연 700만 원(본인·65세 이상·장애인은 한도 없음)</td></tr>
+            <tr><td>월세 세액공제</td><td>총급여 5,500만 이하 17% · 8,000만 이하 15%</td><td>연 1,000만 원(맞벌이 주말부부 합산 1,000만 원)</td></tr>
+            <tr><td>기부금 세액공제</td><td>1천만 원 이하 15% · 초과분 30%</td><td>종류별 한도</td></tr>
+            <tr class="is-highlight"><td>자녀세액공제</td><td>1명 25만 · 2명 55만 · 3명 이상 55만 + 1명당 40만</td><td>2026년 귀속 9세 이상(2017년생 제외)</td></tr>
+            <tr><td>표준세액공제</td><td>13만 원</td><td>특별소득공제·특별세액공제·월세 미적용 시</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 2026년 귀속(2027년 1~2월 정산) 기준이에요. 교육비·보장성보험료·출산입양·고향사랑기부금 등은 이 계산기에 반영하지 않았어요.</p>
+
+      <div class="summary-box">
+        <h3>환급액이 나오는 구조</h3>
+        <ul>
+          <li><strong>결정세액</strong> = 산출세액 − 근로소득세액공제 − 각종 세액공제</li>
+          <li><strong>기납부세액</strong> = 회사가 매달 급여에서 원천징수한 소득세 합계 (+ 지방소득세 10%)</li>
+          <li><strong>환급액</strong> = 기납부세액 − 결정세액 (음수면 추가 납부)</li>
+          <li><strong>표준세액공제</strong> = 특별공제를 적용한 경우와 표준세액공제를 적용한 경우 중 세금이 적은 쪽을 자동 선택</li>
+        </ul>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon">!</span>
+        <span><strong>참고용 추정치예요.</strong> 실제 환급액은 회사 연말정산·국세청 홈택스(간소화자료) 결과로 확정돼요. 급여·상여 지급 시점, 원천징수 비율, 중도 입·퇴사, 부양가족 요건에 따라 달라질 수 있어요.</span>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>연말정산 환급액은 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>결정세액(1년 동안 최종 부담할 세금)이 기납부세액(회사가 매달 원천징수한 세금)보다 적으면 그 차이만큼 돌려받아요. 결정세액 = 산출세액 − 근로소득세액공제 − 자녀·연금·의료비·월세·기부금 세액공제 − 표준세액공제이고, 지방소득세는 결정세액의 10%예요.</p></div>
+      </details>
+      <details>
+        <summary>기납부세액은 어떻게 입력하나요?</summary>
+        <div class="faq-a"><p>급여명세서나 원천징수영수증의 1년간 기납부 소득세 합계를 입력하면 돼요. 비워 두면 급여만 기준으로 자동 추정해요. 회사가 국세청 간이세액표로 원천징수하기 때문에 실제 기납부세액은 원천징수 비율(80~120%)에 따라 조금 달라질 수 있어요.</p></div>
+      </details>
+      <details>
+        <summary>2026년 귀속 연말정산은 2025년과 무엇이 달라졌나요?</summary>
+        <div class="faq-a"><p>신용카드 등 소득공제 기본한도가 자녀 수에 따라 늘어요(총급여 7천만 원 이하: 1명 350만 원, 2명 이상 400만 원). 월세 세액공제는 주소지를 달리하는 무주택 맞벌이 부부가 각각 받을 수 있고(합산 연 1,000만 원), 자녀세액공제 대상 나이는 9세 이상(2017년생 제외)으로 바뀌었어요. 연금계좌 세액공제 한도는 연금저축 600만 원 + IRP 합산 900만 원이에요.</p></div>
+      </details>
+      <details>
+        <summary>표준세액공제 13만 원은 언제 적용되나요?</summary>
+        <div class="faq-a"><p>건강·고용보험료 같은 특별소득공제, 보험료·의료비·교육비·기부금 같은 특별세액공제, 월세 세액공제를 적용하지 않을 때 받는 13만 원 공제예요. 이 계산기는 특별공제를 적용한 경우와 표준세액공제를 적용한 경우 중 세금이 더 적은 쪽을 자동으로 골라요. 자녀세액공제와 연금계좌 세액공제는 표준세액공제와 중복 적용돼요.</p></div>
+      </details>
+      <details>
+        <summary>자녀세액공제는 자녀가 몇 명일 때 얼마인가요?</summary>
+        <div class="faq-a"><p>2026년 귀속 기준으로 자녀 1명 25만 원, 2명 55만 원, 3명 이상은 55만 원 + 2명 초과 1명당 40만 원이에요. 대상은 기본공제대상 자녀 중 9세 이상(2017년생은 제외)이에요.</p></div>
+      </details>
+      <details>
+        <summary>월세 세액공제는 누가 받을 수 있나요?</summary>
+        <div class="faq-a"><p>과세기간 종료일 현재 무주택 세대의 세대주(또는 세대원)로서 총급여 8,000만 원 이하이고, 국민주택규모(85㎡ 이하) 또는 기준시가 4억 원 이하 주택에 살면서 월세를 냈을 때 받을 수 있어요. 임대차계약서 주소와 주민등록 주소가 같아야 해요. 2026년 귀속부터 3자녀 이상 가구는 전용면적 100㎡까지 대상이에요.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="tax-card.html">카드 소득공제 시뮬레이터 <span class="r-arrow">→</span></a>
+        <a href="salary.html">연봉 실수령액 계산기 <span class="r-arrow">→</span></a>
+        <a href="savings.html">예적금 이자 계산기 <span class="r-arrow">→</span></a>
+        <a href="weekly-allowance.html">주휴수당 계산기 <span class="r-arrow">→</span></a>
+        <a href="vat.html">부가세 계산기 <span class="r-arrow">→</span></a>
+        <a href="index.html">전체 계산기 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">머니툴즈 · 생활·금융 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·점수는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="unemployment.html">실업급여</a>
+        <a href="tax-card.html">카드 소득공제</a>
+        <a href="year-end-tax.html">연말정산 환급액</a>
+        <a href="weekly-allowance.html">주휴수당</a>
+        <a href="savings.html">예적금 이자</a>
+        <a href="vat.html">부가세</a>
+        <a href="loan.html">대출 이자</a>
+        <a href="housing-score.html">청약 가점</a>
+        <a href="severance.html">퇴직금</a>
+        <a href="https://lab-craft.github.io/life-tools/">라이프툴즈 (부동산·출산·육아)</a>
+      </nav>
+      <p class="footer-copy">© 2026 머니툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/year-end-tax.js"></script>
+</body>
+</html>

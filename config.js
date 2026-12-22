@@ -29,7 +29,7 @@ window.CALC_CONFIG = {
   },
 
   // ── 제휴(CPA) CTA 박스 ──────────────────────────────────────
-  // 카테고리 키: salary, unemployment, tax-card, loan, housing-score, severance
+  // 카테고리 키: salary, unemployment, tax-card, year-end-tax, weekly-allowance, savings, vat, loan, housing-score, severance
   // url 이 비어 있으면 '제휴 링크 연결 예정' 상태로 표시됩니다.
   //
   // [애드팟(adpot.kr) 캠페인 링크 — 2026-12-22 발급] 문구 수정 시 캠페인별 준수사항 필독:
@@ -73,6 +73,38 @@ window.CALC_CONFIG = {
       description: "월 렌탈료 21,000원, 제휴카드 사용시 월 3,000원. 36개월 납부하면 소유권이 이전됩니다. 넥센타이어 타이어렌탈 상담을 신청해 보세요.",
       button: "넥센타이어 렌탈 상담 신청하기",
       url: "https://vudnwlhq.adpt.kr",
+      disclosure: "이 영역은 제휴 마케팅 링크로, 이용 시 일정 수수료를 받을 수 있습니다."
+    },
+    "year-end-tax": {
+      eyebrow: "제휴 · 자격증 무료수강",
+      title: "연말정산 환급금, 자기계발 자격증으로 돌려받아 보세요",
+      description: "한국직업능력개발원에 정식 등록된 자격증을 4~6주 온라인 강의로 2급·1급 동시에 취득할 수 있어요. 수강료 전액 지원 과정입니다.",
+      button: "자격증 50여종 확인하기",
+      url: "https://rednwlhy.adpt.kr",
+      disclosure: "이 영역은 제휴 마케팅 링크로, 이용 시 일정 수수료를 받을 수 있습니다."
+    },
+    "weekly-allowance": {
+      eyebrow: "제휴 · 자격증 무료수강",
+      title: "알바·주휴수당 받으면서 자격증 50여종도 같이 준비해 보세요",
+      description: "한국직업능력개발원에 정식 등록된 자격증을 4~6주 온라인 강의로 2급·1급 동시에 취득할 수 있어요. 수강료 전액 지원 과정입니다.",
+      button: "자격증 50여종 확인하기",
+      url: "https://rednwlhy.adpt.kr",
+      disclosure: "이 영역은 제휴 마케팅 링크로, 이용 시 일정 수수료를 받을 수 있습니다."
+    },
+    savings: {
+      eyebrow: "제휴 · 개인회생·파산 상담",
+      title: "목돈 모으는 중인데 빚이 더 커졌다면, 개인회생·파산 상담 받아보세요",
+      description: "원금 최대 97% 감면 가능 여부를 제일법무사 상담으로 확인해 보세요. 신용카드 빚, 주식·코인 빚까지 함께 상담할 수 있어요. (소득이 없는 무직자·기초생활수급자는 신청 불가)",
+      button: "개인회생·파산 상담 신청하기",
+      url: "https://cidnwlsb.adpt.kr",
+      disclosure: "이 영역은 제휴 마케팅 링크로, 이용 시 일정 수수료를 받을 수 있습니다."
+    },
+    vat: {
+      eyebrow: "제휴 · 개인회생·파산 상담",
+      title: "사업자금·부가세 부담에 빚이 늘었다면, 개인회생·파산 상담 받아보세요",
+      description: "원금 최대 97% 감면 가능 여부를 제일법무사 상담으로 확인해 보세요. 신용카드 빚, 주식·코인 빚까지 함께 상담할 수 있어요. (소득이 없는 무직자·기초생활수급자는 신청 불가)",
+      button: "개인회생·파산 상담 신청하기",
+      url: "https://cidnwlsb.adpt.kr",
       disclosure: "이 영역은 제휴 마케팅 링크로, 이용 시 일정 수수료를 받을 수 있습니다."
     },
     loan: {

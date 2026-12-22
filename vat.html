@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>부가세(VAT) 계산기 | 공급가액·부가세·합계 역산 | 머니툴즈</title>
+  <meta name="description" content="공급가액에서 부가세 10%와 합계금액을 계산하거나, 부가세 포함 합계에서 공급가액을 역산해요. 원 미만 절사·반올림·올림을 선택할 수 있고 세금계산서·견적서용 공급가액과 세액을 바로 확인해요.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="google-adsense-account" content="ca-pub-8457647219544588">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8457647219544588" crossorigin="anonymous"></script>
+  <link rel="canonical" href="https://lab-craft.github.io/money-tools/vat.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="머니툴즈">
+  <meta property="og:title" content="부가세(VAT) 계산기 | 머니툴즈">
+  <meta property="og:description" content="공급가액·부가세·합계를 양방향으로 계산하고 원 미만 처리까지 선택하세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/money-tools/vat.html">
+  <meta property="og:image" content="https://lab-craft.github.io/money-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "부가세(VAT) 계산기",
+    "url": "https://lab-craft.github.io/money-tools/vat.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "공급가액에서 부가세 10%와 합계를 계산하거나 합계에서 공급가액을 역산하는 무료 부가세 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "부가세는 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "일반과세자의 부가가치세율은 10%예요. 공급가액 1,000,000원이면 부가세 100,000원, 합계(공급대가) 1,100,000원이에요. 부가세 = 공급가액 × 10%, 합계 = 공급가액 × 1.1이에요." }
+      },
+      {
+        "@type": "Question",
+        "name": "부가세 포함 금액에서 공급가액은 어떻게 구하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "부가세 포함 합계금액을 1.1로 나누면 공급가액, 합계에서 공급가액을 뺀 금액이 부가세예요. 부가세 = 합계 ÷ 11과 같아요. 합계에 10%를 곱하거나 10%를 빼는 방식은 틀려요." }
+      },
+      {
+        "@type": "Question",
+        "name": "원 단위 처리는 어떻게 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "합계 10,000원을 역산하면 10,000 ÷ 1.1 = 9,090.909…원이에요. 원 미만 절사면 공급가액 9,090원·부가세 910원, 반올림이면 공급가액 9,091원·부가세 909원이에요. 거래처나 회계프로그램과 같은 방식을 쓰면 돼요." }
+      },
+      {
+        "@type": "Question",
+        "name": "간이과세자도 이 계산기를 쓰나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "간이과세자의 신고 납부세액은 업종별 부가가치율을 적용해 10% 단순 계산과 달라요. 다만 간이과세자가 세금계산서를 발급할 때는 공급가액에 10% 세율을 적용하므로 금액 계산에는 이 계산기를 그대로 쓸 수 있어요." }
+      },
+      {
+        "@type": "Question",
+        "name": "부가세 신고 기간은 언제인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "개인 일반과세자는 1기 예정(1.1~3.31) 4월 25일까지, 1기 확정(4.1~6.30) 7월 25일까지, 2기 예정(7.1~9.30) 10월 25일까지, 2기 확정(10.1~12.31) 다음 해 1월 25일까지 신고해요. 간이과세자는 1기(1~6월) 7월 25일, 2기(7~12월) 다음 해 1월 25일까지예요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="머니툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">₩</span>
+        <span class="brand-name">머니툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+        <a href="https://lab-craft.github.io/life-tools/">라이프툴즈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>부가세 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">부가세율 10% · 원 단위 처리 선택</p>
+      <h1>부가세(VAT) 계산기</h1>
+      <p class="lead">공급가액(부가세 별도)으로 부가세와 합계를 계산하거나, 부가세 포함 합계금액에서 공급가액을 역산해요. 견적서·세금계산서 금액 확인에 쓰세요.</p>
+      <p class="updated-note">2026년 12월 기준 · 부가가치세법 일반과세자 세율 10%</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field">
+        <span class="field-label" id="mode-label">계산 방향</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="mode-label">
+          <label><input type="radio" name="vatMode" value="supply" checked><span>공급가액에서 계산</span></label>
+          <label><input type="radio" name="vatMode" value="total"><span>합계에서 역산</span></label>
+        </div>
+        <p class="field-hint">견적서에 "부가세 별도"면 공급가액에서, "부가세 포함"이면 합계에서 역산하세요.</p>
+      </div>
+
+      <div class="field">
+        <label for="amount" id="amountLabel">공급가액 (부가세 별도)</label>
+        <div class="input-wrap">
+          <input type="text" id="amount" value="1,000,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">원</span>
+        </div>
+        <p class="field-hint">부가세가 별도로 붙는 금액(공급가액)을 입력하세요.</p>
+      </div>
+
+      <div class="field">
+        <label for="rounding">원 미만 처리</label>
+        <div class="input-wrap">
+          <select id="rounding">
+            <option value="floor" selected>원 미만 절사 (버림)</option>
+            <option value="round">원 미만 반올림</option>
+            <option value="ceil">원 미만 올림</option>
+          </select>
+        </div>
+        <p class="field-hint">거래처·회계프로그램과 같은 방식을 고르면 1원 차이를 줄일 수 있어요.</p>
+      </div>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">부가가치세 (VAT)</p>
+      <p class="result-value"><span id="out-vat">0</span><span class="unit-text">원</span></p>
+      <p class="result-sub">공급가액 <strong id="out-supply">0원</strong> · 합계(공급대가) <strong id="out-total">0원</strong></p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-mode-badge">공급가액 → 부가세</span>
+        <span class="badge">부가세율 10%</span>
+        <span class="badge" id="out-round-badge">원 미만 절사</span>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="breakdown-title">
+      <h2 class="section-title mt-0" id="breakdown-title">계산 과정</h2>
+      <ul class="breakdown" id="vat-breakdown"></ul>
+      <div class="summary-box">
+        <h3>계산식</h3>
+        <p id="out-formula">-</p>
+      </div>
+      <div id="vat-note"></div>
+    </section>
+
+    <div data-cpa-slot="vat">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="table-title">
+      <h2 class="section-title" id="table-title">공급가액별 부가세 한눈에 보기</h2>
+      <div class="table-wrap">
+        <table class="data data--plain data--compact">
+          <caption>선택한 원 단위 처리 기준</caption>
+          <thead>
+            <tr><th scope="col">공급가액 (부가세 별도)</th><th scope="col" class="num">부가세 (10%)</th><th scope="col" class="num">합계 (공급대가)</th></tr>
+          </thead>
+          <tbody id="out-vat-table"></tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 일반과세자 부가가치세율 10% · 공급가액 + 부가세 = 합계가 되도록 원 단위를 맞췄어요.</p>
+    </section>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">부가세 계산 공식과 신고 일정</h2>
+
+      <div class="summary-box">
+        <h3>이렇게 계산해요</h3>
+        <ul>
+          <li><strong>부가세</strong> = 공급가액 × 10%</li>
+          <li><strong>합계(공급대가)</strong> = 공급가액 × 1.1</li>
+          <li><strong>공급가액 역산</strong> = 합계 ÷ 1.1</li>
+          <li><strong>부가세 역산</strong> = 합계 ÷ 11 (= 합계 − 공급가액)</li>
+        </ul>
+        <p>흔한 실수: 부가세 포함 금액에 10%를 곱하거나 10%를 빼면 세액이 달라져요. 110,000 × 0.9 = 99,000원은 틀린 계산이고, 올바른 공급가액은 100,000원이에요.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data data--plain data--wrap">
+          <caption>부가가치세 신고·납부 기간 (2026년 기준)</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">과세 기간</th><th scope="col">신고·납부 기한</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>일반과세자 1기 예정</td><td>1.1 ~ 3.31</td><td>4.1 ~ 4.25</td></tr>
+            <tr><td>일반과세자 1기 확정</td><td>4.1 ~ 6.30</td><td>7.1 ~ 7.25</td></tr>
+            <tr><td>일반과세자 2기 예정</td><td>7.1 ~ 9.30</td><td>10.1 ~ 10.25</td></tr>
+            <tr><td>일반과세자 2기 확정</td><td>10.1 ~ 12.31</td><td>다음 해 1.1 ~ 1.25</td></tr>
+            <tr><td>간이과세자 1기</td><td>1.1 ~ 6.30</td><td>7.1 ~ 7.25</td></tr>
+            <tr class="is-highlight"><td>간이과세자 2기</td><td>7.1 ~ 12.31</td><td>다음 해 1.1 ~ 1.25</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 직전 연도 공급대가가 1억 400만 원 이상이면 일반과세자로 전환돼요. 개인 일반과세자도 직전 연도 공급가액이 1억 4,000만 원 미만이면 1기 확정신고를 생략할 수 있어요.</p>
+
+      <div class="notice">
+        <span class="notice-icon">!</span>
+        <span><strong>이 계산기는 거래 한 건의 부가세예요.</strong> 실제 신고 납부세액은 매출세액에서 매입세액을 빼고 세액공제·가산세 등을 반영해야 해요. 간이과세자의 납부세액은 업종별 부가가치율을 적용해 달라요.</span>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>부가세는 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>일반과세자의 부가가치세율은 10%예요. 공급가액 1,000,000원이면 부가세 100,000원, 합계(공급대가) 1,100,000원이에요. 부가세 = 공급가액 × 10%, 합계 = 공급가액 × 1.1이에요.</p></div>
+      </details>
+      <details>
+        <summary>부가세 포함 금액에서 공급가액은 어떻게 구하나요?</summary>
+        <div class="faq-a"><p>부가세 포함 합계금액을 1.1로 나누면 공급가액, 합계에서 공급가액을 뺀 금액이 부가세예요. 부가세 = 합계 ÷ 11과 같아요. 합계에 10%를 곱하거나 10%를 빼는 방식은 틀려요.</p></div>
+      </details>
+      <details>
+        <summary>원 단위 처리는 어떻게 하나요?</summary>
+        <div class="faq-a"><p>합계 10,000원을 역산하면 10,000 ÷ 1.1 = 9,090.909…원이에요. 원 미만 절사면 공급가액 9,090원·부가세 910원, 반올림이면 공급가액 9,091원·부가세 909원이에요. 거래처나 회계프로그램과 같은 방식을 쓰면 돼요.</p></div>
+      </details>
+      <details>
+        <summary>간이과세자도 이 계산기를 쓰나요?</summary>
+        <div class="faq-a"><p>간이과세자의 신고 납부세액은 업종별 부가가치율을 적용해 10% 단순 계산과 달라요. 다만 간이과세자가 세금계산서를 발급할 때는 공급가액에 10% 세율을 적용하므로 금액 계산에는 이 계산기를 그대로 쓸 수 있어요.</p></div>
+      </details>
+      <details>
+        <summary>부가세 신고 기간은 언제인가요?</summary>
+        <div class="faq-a"><p>개인 일반과세자는 1기 예정(1.1~3.31) 4월 25일까지, 1기 확정(4.1~6.30) 7월 25일까지, 2기 예정(7.1~9.30) 10월 25일까지, 2기 확정(10.1~12.31) 다음 해 1월 25일까지 신고해요. 간이과세자는 1기(1~6월) 7월 25일, 2기(7~12월) 다음 해 1월 25일까지예요.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="year-end-tax.html">연말정산 환급액 계산기 <span class="r-arrow">→</span></a>
+        <a href="salary.html">연봉 실수령액 계산기 <span class="r-arrow">→</span></a>
+        <a href="savings.html">예적금 이자 계산기 <span class="r-arrow">→</span></a>
+        <a href="weekly-allowance.html">주휴수당 계산기 <span class="r-arrow">→</span></a>
+        <a href="loan.html">대출 이자 계산기 <span class="r-arrow">→</span></a>
+        <a href="index.html">전체 계산기 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">머니툴즈 · 생활·금융 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·점수는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="salary.html">연봉 실수령액</a>
+        <a href="unemployment.html">실업급여</a>
+        <a href="tax-card.html">카드 소득공제</a>
+        <a href="year-end-tax.html">연말정산 환급액</a>
+        <a href="weekly-allowance.html">주휴수당</a>
+        <a href="savings.html">예적금 이자</a>
+        <a href="vat.html">부가세</a>
+        <a href="loan.html">대출 이자</a>
+        <a href="housing-score.html">청약 가점</a>
+        <a href="severance.html">퇴직금</a>
+        <a href="https://lab-craft.github.io/life-tools/">라이프툴즈 (부동산·출산·육아)</a>
+      </nav>
+      <p class="footer-copy">© 2026 머니툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/vat.js"></script>
+</body>
+</html>
