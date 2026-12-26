@@ -81,6 +81,7 @@
 
     var ruleEl = document.getElementById("out-rule-badge");
     if (ruleEl) {
+      ruleEl.textContent = r.appliedRule;
       ruleEl.className = "badge " + (r.appliedRule === "하한액 적용" ? "badge--green" : r.appliedRule === "상한액 적용" ? "badge--blue" : "badge--orange");
     }
 
