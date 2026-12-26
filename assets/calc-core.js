@@ -202,11 +202,11 @@
   var UNEMPLOYMENT_RULES = {
     "2026": {
       label: "2026년 이직자 기준",
-      dailyCapBase: 113500,  // 기초일액 상한 (1일 8시간) → 60% = 68,100원
+      dailyCapBase: 113500,  // 기초일액 상한 (고용보험법 시행령 제68조, 근로시간과 무관하게 고정) → 60% = 68,100원
       rate: 0.6,
       minHourlyWage: 10320,  // 2026년 최저임금
       minRatio: 0.8,         // 최저임금의 80%
-      standardHours: 8
+      standardHours: 8       // 1일 소정근로시간 기준 (하한은 이 시간까지 시간 비례)
     }
   };
 
@@ -232,22 +232,23 @@
 
     var dailyAvgWage = periodDays > 0 ? gross3 / periodDays : 0;
 
-    // 1일 소정근로시간에 비례해 상한·하한을 환산 (8시간이면 68,100 / 66,048)
-    var hourScale = hours / R.standardHours;
-    var baseCap = R.dailyCapBase * hourScale;               // 113,500 × (시간/8)
-    var cap = Math.floor(baseCap * R.rate);                 // 8시간 → 68,100
-    var floorMin = Math.floor(R.minHourlyWage * hours * R.minRatio); // 8시간 → 66,048
+    // 상한: 기초일액 상한 113,500원은 1일 소정근로시간과 무관하게 고정 → 60% = 68,100원
+    // 하한: 최저임금 × 1일 소정근로시간 × 80% (8시간 초과분은 8시간으로 계산)
+    //   예) 4시간 33,024원 · 5시간 41,280원 · 6시간 49,536원 · 7시간 57,792원 · 8시간 66,048원
+    var baseCap = R.dailyCapBase;                                 // 113,500원 (고정)
+    var cap = Math.floor(baseCap * R.rate);                       // 68,100원 (고정)
+    var floorHours = Math.min(hours, R.standardHours);
+    var floorMin = Math.floor(R.minHourlyWage * floorHours * R.minRatio); // 4시간 → 33,024 / 8시간 → 66,048
 
     var baseDailyWage = Math.min(dailyAvgWage, baseCap);
     var rawBenefit = Math.floor(baseDailyWage * R.rate);
     var dailyBenefit = rawBenefit;
     var appliedRule = "기본(평균임금의 60%)";
-    if (dailyBenefit > cap) dailyBenefit = cap;
-    if (dailyBenefit < floorMin) dailyBenefit = floorMin;
-    if (dailyBenefit > cap) dailyBenefit = cap;
-    if (dailyAvgWage > baseCap || rawBenefit >= cap) {
+    if (rawBenefit >= cap) {
+      dailyBenefit = cap;
       appliedRule = "상한액 적용";
     } else if (rawBenefit < floorMin) {
+      dailyBenefit = floorMin;
       appliedRule = "하한액 적용";
     }
 
@@ -258,9 +259,11 @@
       ruleLabel: R.label,
       dailyAvgWage: dailyAvgWage,
       baseDailyWage: baseDailyWage,
+      baseCap: baseCap,
       rawBenefit: rawBenefit,
       cap: cap,
       floor: floorMin,
+      floorHours: floorHours,
       dailyBenefit: dailyBenefit,
       appliedRule: appliedRule,
       payDays: payDays,

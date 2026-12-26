@@ -88,8 +88,10 @@
     if (noteEl) {
       if (insuredMonths < 1) {
         noteEl.innerHTML = '<div class="notice notice--grey"><span class="notice-icon">i</span><span>고용보험 가입기간이 1년 미만이면 소정급여일수는 <strong>120일</strong>이에요. 실제 수급 자격은 이직일 전 18개월 중 피보험 단위기간 180일 이상 등 조건을 함께 확인해 주세요.</span></div>';
-      } else if (r.dailyAvgWage > 0 && r.dailyAvgWage < 10320 * 8 * 0.8 / 0.6) {
-        noteEl.innerHTML = '<div class="notice"><span class="notice-icon">!</span><span>입력하신 평균임금 기준으로는 <strong>하한액(' + MT.won(r.floor) + ')</strong>이 적용돼요. 2026년 최저임금(시급 10,320원)의 80% 기준입니다.</span></div>';
+      } else if (r.appliedRule === "하한액 적용") {
+        noteEl.innerHTML = '<div class="notice"><span class="notice-icon">!</span><span>입력하신 평균임금 기준으로는 <strong>하한액(' + MT.won(r.floor) + ')</strong>이 적용돼요. 2026년 최저임금(시급 10,320원) × 1일 소정근로시간(' + r.floorHours + '시간) × 80% 기준입니다.</span></div>';
+      } else if (r.appliedRule === "상한액 적용") {
+        noteEl.innerHTML = '<div class="notice notice--grey"><span class="notice-icon">i</span><span>1일 기초일액이 상한(113,500원)을 넘어 <strong>상한액(' + MT.won(r.cap) + ')</strong>으로 계산됐어요. 상한액은 1일 소정근로시간과 관계없이 같아요.</span></div>';
       } else {
         noteEl.innerHTML = '<div class="notice notice--grey"><span class="notice-icon">i</span><span>실제 수령액은 고용24(work24.go.kr)에서 이직확인서·가입 이력으로 확정돼요. 이 계산기는 모의 계산용입니다.</span></div>';
       }
